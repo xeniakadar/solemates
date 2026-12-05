@@ -429,7 +429,7 @@ function showPreview() {
   // Retake goes back to wherever the photo came from.
   const uploaded = session.source === "upload" && crop.img;
   $("retakeBtn").href = uploaded ? "#crop" : "#camera";
-  $("retakeBtn").textContent = uploaded ? "Adjust crop" : "Retake";
+  $("retakeBtn").textContent = uploaded ? "Cancel" : "Retake";
   updateGenerateButton();
 }
 
