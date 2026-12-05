@@ -1,6 +1,6 @@
 // ═══════════════════════════════════════════════════════════════════
 //  WHAT I STAND ON — exhibition experience
-//  Home → Instructions → Camera → Preview → Result → Wall / Dataset
+//  Home → Instructions → Camera (or Upload → Crop) → Preview → Loading → Result → Wall / Dataset
 // ═══════════════════════════════════════════════════════════════════
 
 // ── SETTINGS: the things you will most likely want to change ───────
@@ -19,13 +19,20 @@ const FACING_MODE = "environment";
 // Flip the picture like a mirror. Only useful with the front camera.
 const MIRROR = false;
 
-// How far the dashed square sits in from the edge of the camera view (0 to 0.2).
-// The photo is cropped to exactly this square.
+// How far the corner marks sit in from the edge of the camera view (0 to 0.2).
+// The photo is cropped to exactly this square. If you change it, change the
+// matching `.corners { inset: 6% }` in styles.css too.
 const GUIDE_INSET = 0.06;
+
+// The loading screen stays up at least this long, so it can be read.
+const LOADING_MIN_MS = 1500;
 
 // false = show the result at the model's own 256 x 256.
 // true  = scale it up to 512 x 512 with the colour dither from the class template.
 const DITHER = false;
+
+// How far a visitor can zoom into an uploaded photo when cropping it.
+const MAX_ZOOM = 4;
 
 // Wall: how many posts to keep, and how often the wall checks for new ones.
 const WALL_MAX = 60;
@@ -43,13 +50,19 @@ const screens = document.querySelectorAll("[data-screen]");
 // photo  = the plain square photo (never shown with the blob to the model twice)
 // input  = photo + blob, exactly what is sent to the model
 // output = data URL of the generated image
-const session = { photo: null, input: null, output: null };
+// source = "camera" or "upload" (decides where Retake goes back to)
+// error  = a message to show on the preview screen after a failed generation
+const session = { photo: null, input: null, output: null, source: "camera", error: null };
+
+// The uploaded photo being cropped. cx, cy = centre of the crop, in image pixels.
+const crop = { img: null, zoom: 1, cx: 0, cy: 0 };
 
 let pix2pix = null;
 let modelReady = false;
 let stream = null;
 let wallTimer = null;
 let datasetLoaded = false;
+let generating = false; // true while the model is working
 
 const overlay = new Image();
 let overlayReady = false;
@@ -57,7 +70,9 @@ let overlayReady = false;
 // ── Routing: each screen is a #hash, so the Back button works ──────
 
 const NEEDS = {
+  crop: () => crop.img,
   preview: () => session.input,
+  loading: () => generating,
   result: () => session.output,
 };
 
@@ -87,7 +102,9 @@ function render() {
   if (name === "camera") startCamera();
   else stopCamera();
 
+  if (name === "crop") drawCrop();
   if (name === "preview") showPreview();
+  if (name === "loading") $("loadingCanvas").getContext("2d").drawImage(session.input, 0, 0);
   if (name === "dataset") loadDataset();
 
   clearInterval(wallTimer);
@@ -151,16 +168,19 @@ function placeGuides() {
   sq.setAttribute("height", side);
 
   const b = overlayReady ? overlayBounds() : null;
-  const blob = $("guideBlob");
-  if (!b) {
-    blob.style.display = "none";
-    return;
-  }
-  blob.style.display = "";
-  blob.setAttribute("cx", inset + ((b.x0 + b.x1) / 2) * side);
-  blob.setAttribute("cy", inset + ((b.y0 + b.y1) / 2) * side);
-  blob.setAttribute("rx", ((b.x1 - b.x0) / 2) * side);
-  blob.setAttribute("ry", ((b.y1 - b.y0) / 2) * side);
+  // Camera: the oval sits inside the dashed square.
+  // Crop screen: the whole view is the photo, so no inset.
+  [[$("guideBlob"), inset, side], [$("cropBlob"), 0, 100]].forEach(([blob, off, size]) => {
+    if (!b) {
+      blob.style.display = "none";
+      return;
+    }
+    blob.style.display = "";
+    blob.setAttribute("cx", off + ((b.x0 + b.x1) / 2) * size);
+    blob.setAttribute("cy", off + ((b.y0 + b.y1) / 2) * size);
+    blob.setAttribute("rx", ((b.x1 - b.x0) / 2) * size);
+    blob.setAttribute("ry", ((b.y1 - b.y0) / 2) * size);
+  });
 }
 
 // ── Camera ─────────────────────────────────────────────────────────
@@ -224,7 +244,11 @@ function takePhoto() {
     ctx.scale(-1, 1);
   }
   ctx.drawImage(video, sx, sy, side, side, 0, 0, SIZE, SIZE);
+  usePhoto(photo, "camera");
+}
 
+// Every photo, taken or uploaded, goes through here.
+function usePhoto(photo, source) {
   // Under the hood: stamp the blob on a copy. This copy is what the model gets.
   const input = document.createElement("canvas");
   input.width = input.height = SIZE;
@@ -235,7 +259,156 @@ function takePhoto() {
   session.photo = photo;
   session.input = input;
   session.output = null;
+  session.source = source;
   go("preview");
+}
+
+// ── Upload + crop ──────────────────────────────────────────────────
+
+let toastTimer = null;
+function toast(text) {
+  const t = $("toast");
+  t.textContent = text;
+  t.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => (t.hidden = true), 4000);
+}
+
+function openUpload(file) {
+  if (!file) return;
+  const url = URL.createObjectURL(file);
+  const img = new Image();
+  img.onload = () => {
+    URL.revokeObjectURL(url);
+    crop.img = img;
+    crop.zoom = 1;
+    crop.cx = img.naturalWidth / 2;
+    crop.cy = img.naturalHeight / 2;
+    $("zoomRange").max = MAX_ZOOM;
+    $("zoomRange").value = 1;
+    go("crop");
+  };
+  img.onerror = () => {
+    URL.revokeObjectURL(url);
+    toast("That file could not be opened as a photo. Try a JPEG or PNG.");
+  };
+  img.src = url;
+}
+
+// The square part of the uploaded photo that is currently selected.
+function cropRect() {
+  const w = crop.img.naturalWidth;
+  const h = crop.img.naturalHeight;
+  const side = Math.min(w, h) / crop.zoom;
+  // keep the square inside the photo
+  crop.cx = Math.min(w - side / 2, Math.max(side / 2, crop.cx));
+  crop.cy = Math.min(h - side / 2, Math.max(side / 2, crop.cy));
+  return { x: crop.cx - side / 2, y: crop.cy - side / 2, side };
+}
+
+function drawCrop() {
+  if (!crop.img) return;
+  const c = $("cropCanvas");
+  const r = cropRect();
+  const ctx = c.getContext("2d");
+  ctx.imageSmoothingQuality = "high";
+  ctx.drawImage(crop.img, r.x, r.y, r.side, r.side, 0, 0, c.width, c.height);
+}
+
+function setZoom(z) {
+  crop.zoom = Math.min(MAX_ZOOM, Math.max(1, z));
+  $("zoomRange").value = crop.zoom;
+  drawCrop();
+}
+
+// Moves the photo by a distance given in screen pixels.
+function panBy(dx, dy) {
+  const shown = $("cropCanvas").getBoundingClientRect().width;
+  const perPx = cropRect().side / shown;
+  crop.cx -= dx * perPx;
+  crop.cy -= dy * perPx;
+  drawCrop();
+}
+
+function setupCropper() {
+  const c = $("cropCanvas");
+  const pointers = new Map(); // one finger = drag, two fingers = pinch
+  let pinchStart = null;
+
+  const spread = () => {
+    const [a, b] = [...pointers.values()];
+    return Math.hypot(a.x - b.x, a.y - b.y);
+  };
+
+  c.addEventListener("pointerdown", (e) => {
+    c.setPointerCapture(e.pointerId);
+    pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    c.classList.add("dragging");
+    if (pointers.size === 2) pinchStart = { dist: spread(), zoom: crop.zoom };
+  });
+
+  c.addEventListener("pointermove", (e) => {
+    const prev = pointers.get(e.pointerId);
+    if (!prev || !crop.img) return;
+    pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pointers.size === 1) {
+      panBy(e.clientX - prev.x, e.clientY - prev.y);
+    } else if (pointers.size === 2 && pinchStart && pinchStart.dist > 0) {
+      setZoom(pinchStart.zoom * (spread() / pinchStart.dist));
+    }
+  });
+
+  const release = (e) => {
+    pointers.delete(e.pointerId);
+    pinchStart = null;
+    if (pointers.size === 0) c.classList.remove("dragging");
+  };
+  c.addEventListener("pointerup", release);
+  c.addEventListener("pointercancel", release);
+
+  // Mouse wheel / trackpad zoom
+  c.addEventListener(
+    "wheel",
+    (e) => {
+      e.preventDefault();
+      setZoom(crop.zoom * (e.deltaY < 0 ? 1.08 : 1 / 1.08));
+    },
+    { passive: false }
+  );
+
+  // Arrow keys move the photo, + and - zoom
+  c.addEventListener("keydown", (e) => {
+    const step = 24;
+    const moves = { ArrowLeft: [step, 0], ArrowRight: [-step, 0], ArrowUp: [0, step], ArrowDown: [0, -step] };
+    if (moves[e.key]) {
+      e.preventDefault();
+      panBy(moves[e.key][0], moves[e.key][1]);
+    } else if (e.key === "+" || e.key === "=") setZoom(crop.zoom * 1.1);
+    else if (e.key === "-") setZoom(crop.zoom / 1.1);
+  });
+
+  $("zoomRange").addEventListener("input", (e) => setZoom(parseFloat(e.target.value)));
+
+  $("useCropBtn").addEventListener("click", () => {
+    if (!crop.img) return;
+    const r = cropRect();
+    const photo = document.createElement("canvas");
+    photo.width = photo.height = SIZE;
+    const ctx = photo.getContext("2d");
+    ctx.imageSmoothingQuality = "high";
+    ctx.drawImage(crop.img, r.x, r.y, r.side, r.side, 0, 0, SIZE, SIZE);
+    usePhoto(photo, "upload");
+  });
+
+  // Every "Upload a photo" button opens the same file picker.
+  const input = $("fileInput");
+  document.querySelectorAll("[data-upload]").forEach((btn) =>
+    btn.addEventListener("click", () => input.click())
+  );
+  input.addEventListener("change", () => {
+    openUpload(input.files[0]);
+    input.value = ""; // so the same file can be picked again
+  });
 }
 
 // ── Preview + generate ─────────────────────────────────────────────
@@ -249,35 +422,46 @@ function updateGenerateButton() {
 function showPreview() {
   $("previewCanvas").getContext("2d").drawImage(session.input, 0, 0);
   $("previewButtons").hidden = false;
-  $("generateMsg").hidden = true;
+  // Only filled in when the last attempt failed.
+  $("generateMsg").textContent = session.error || "";
+  $("generateMsg").hidden = !session.error;
+  session.error = null;
+  // Retake goes back to wherever the photo came from.
+  const uploaded = session.source === "upload" && crop.img;
+  $("retakeBtn").href = uploaded ? "#crop" : "#camera";
+  $("retakeBtn").textContent = uploaded ? "Adjust crop" : "Retake";
   updateGenerateButton();
 }
 
 function generate() {
-  if (!modelReady || !session.input) return;
-  const msg = $("generateMsg");
-  $("previewButtons").hidden = true;
-  msg.hidden = false;
-  msg.textContent = "Choosing a shoe for this ground…";
+  if (!modelReady || !session.input || generating) return;
+  generating = true;
+  const started = Date.now();
+  // The loading screen takes the preview's place in the history, and the
+  // result then takes the loading screen's place. So Back from the result
+  // never lands on a loading screen that would not finish.
+  location.replace("#loading");
 
   const fail = (err) => {
     console.error(err);
-    msg.textContent = "Something went wrong. Please try again.";
-    $("previewButtons").hidden = false;
+    generating = false;
+    session.error = "Something went wrong. Please try again.";
+    location.replace("#preview");
   };
 
-  // Give the browser a moment to show the loading message before the model
+  // Give the browser a moment to show the loading screen before the model
   // takes over (it can freeze the page for a few seconds while it works).
   setTimeout(() => {
     try {
       pix2pix.transfer(session.input, (err, result) => {
         if (err || !result || !result.src) return fail(err || "No result");
-        finishOutput(result.src);
+        const wait = Math.max(0, LOADING_MIN_MS - (Date.now() - started));
+        setTimeout(() => finishOutput(result.src), wait);
       });
     } catch (err) {
       fail(err);
     }
-  }, 60);
+  }, 300);
 }
 
 // Turns the model's result into the image we show, save and post.
@@ -296,7 +480,8 @@ function finishOutput(src) {
     $("resultOutput").src = session.output;
     $("postBtn").disabled = false;
     $("postBtn").textContent = "Post to the wall";
-    go("result");
+    generating = false;
+    location.replace("#result");
   };
   img.src = src;
 }
@@ -483,6 +668,7 @@ $("saveBtn").addEventListener("click", saveResult);
 $("discardBtn").addEventListener("click", discardResult);
 $("clearWallBtn").addEventListener("click", clearWall);
 
+setupCropper();
 placeGuides();
 loadOverlay();
 loadModel();

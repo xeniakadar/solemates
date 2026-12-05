@@ -1,31 +1,17 @@
 /* About page. Builds on styles.css. */
 
-.about { font-size: 17px; }
-.about h1 { font-size: clamp(40px, 7vw, 64px); }
-.about h2 { font-size: 28px; }
-.about p { max-width: 38em; }
+.about h1 { font-size: clamp(44px, 7vw, 84px); }
+.about h2 { font-size: clamp(30px, 4vw, 44px); }
+.about p { max-width: 36em; }
 
-.about-nav {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px 24px;
-  padding: 16px max(28px, calc((100vw - 1000px) / 2));
-  font-size: 15px;
-}
-.about-nav a { color: var(--text); text-decoration: none; padding: 10px 0; display: inline-block; }
-.about-nav div { display: flex; flex-wrap: wrap; gap: 0 22px; }
-.about-nav a:hover { text-decoration: underline; }
-.about-home { font-weight: 600; }
+.about-top { padding: 28px max(32px, calc((100vw - 960px) / 2)) 0; }
 
 .band {
-  padding: 56px max(28px, calc((100vw - 1000px) / 2));
+  padding: 44px max(32px, calc((100vw - 960px) / 2));
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 22px;
 }
-.band.grey { background: #f3f3f3; }
 .band.split {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -34,38 +20,41 @@
 }
 .band.split > div:not(.ph) { display: flex; flex-direction: column; gap: 16px; align-items: flex-start; }
 
-.lede-left { color: var(--muted); font-size: 19px; }
+.lede-left { color: var(--muted); font-size: 20px; }
 
-/* Grey boxes mark images that still need to be added */
+.about-strip { width: 560px; transform: rotate(-1.5deg); }
+
+/* Dashed boxes mark images that still need to be added */
 .ph {
-  background: var(--fill);
-  border: 1px solid var(--line);
+  border: 1.5px dashed var(--line);
+  border-radius: 3px;
   aspect-ratio: 4 / 3;
   display: grid;
   place-items: center;
-  padding: 12px;
+  padding: 16px;
   text-align: center;
   font-size: 13px;
   color: var(--muted);
 }
 .ph-wide { aspect-ratio: 3 / 1; }
+.ph-square { aspect-ratio: 1; }
+.tilt-l { transform: rotate(-2.5deg); }
+.tilt-r { transform: rotate(3deg); }
 
-.hero-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
-.hero-grid img, .shoe-row img, .three img { width: 100%; aspect-ratio: 1; display: block; background: var(--fill); }
+.shoe-row img, .three img { width: 100%; aspect-ratio: 1; display: block; background: var(--fill); border-radius: 3px; }
 
-.shoe-row { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 16px 12px; }
-.shoe-row figcaption { font-size: 13px; color: var(--muted); margin-top: 6px; text-transform: capitalize; }
+.shoe-row { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 22px 18px; padding-top: 8px; }
+.shoe-row figcaption { font-size: 13px; color: var(--muted); margin-top: 8px; }
+.shoe-row figure:nth-child(3n + 1) img { transform: rotate(-3deg); }
+.shoe-row figure:nth-child(3n + 2) img { transform: rotate(2deg) translateY(6px); }
+.shoe-row figure:nth-child(3n) img { transform: rotate(-1deg); }
 
-.three { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px; }
-.three figcaption { font-size: 14px; color: var(--muted); margin-top: 10px; }
-.three figcaption strong { display: block; color: var(--text); margin-bottom: 4px; }
-.side-by-side { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; aspect-ratio: 1; align-content: center; background: var(--fill); }
+.three { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 32px; }
+.three figcaption { font-size: 14px; line-height: 1.6; color: var(--muted); margin-top: 12px; }
+.three figcaption strong { display: block; font-weight: 500; color: var(--text); margin-bottom: 4px; }
+.three figure:nth-child(1) > :first-child { transform: rotate(-2deg); }
+.three figure:nth-child(2) > :first-child { transform: rotate(1.5deg); }
+.three figure:nth-child(3) > :first-child { transform: rotate(-1deg); }
+.side-by-side { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; aspect-ratio: 1; align-content: center; }
 
-.stat { font-size: 15px; color: var(--muted); }
-.stat a { color: var(--text); }
-
-.about .grid img { background: var(--fill); }
-
-@media (max-width: 600px) {
-  .hero-grid { grid-template-columns: repeat(4, 1fr); }
-}
+.stat { font-size: 16px; color: var(--muted); }

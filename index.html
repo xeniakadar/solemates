@@ -8,81 +8,210 @@
 
   <!-- ml5 runs the trained pix2pix model in the browser -->
   <script src="https://unpkg.com/ml5@0.1.1/dist/ml5.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Mono:wght@400;500&display=swap">
   <link rel="stylesheet" href="./styles.css">
 </head>
 
 <body>
 
   <!-- 1 HOME ─────────────────────────────────────────────── -->
-  <section class="screen" id="screen-home" data-screen="home">
-    <header class="bar">
-      <a class="btn" href="#dataset">View dataset</a>
-      <a class="btn" href="about.html">About</a>
+  <section class="screen home" id="screen-home" data-screen="home">
+    <header class="top">
+      <span>What I Stand On</span>
+      <span>Handmade Datasets · Fall 2026</span>
     </header>
-    <div class="center">
-      <h1>What I Stand On</h1>
-      <p class="lede">Photograph a piece of ground. A model trained on my shoes decides which pair belongs on it.</p>
-      <a class="btn btn-solid" href="#instructions">Start</a>
-      <a class="quiet-link" href="#wall">See what other visitors made</a>
+
+    <div class="scatter">
+      <!-- The text in the middle. Hovering a small drawing swaps it (see styles.css). -->
+      <div class="hero">
+        <div class="hero-text hero-default">
+          <h1>What I Stand On</h1>
+          <p>A small model that learned which of my shoes goes with which ground.</p>
+        </div>
+        <div class="hero-text hero-about" aria-hidden="true">
+          <h2>You can't layer shoes</h2>
+          <p>Why I made this, and how the model learned to fill the gap.</p>
+          <span class="arrow">About the project →</span>
+        </div>
+        <div class="hero-text hero-dataset" aria-hidden="true">
+          <h2>Every pair, every floor</h2>
+          <p>1,457 pairs of my own photos of shoes on the ground.</p>
+          <span class="arrow">See the dataset →</span>
+        </div>
+        <div class="hero-text hero-wall" aria-hidden="true">
+          <h2>Left at the door</h2>
+          <p>What other visitors made at the show.</p>
+          <span class="arrow">See the gallery →</span>
+        </div>
+      </div>
+
+      <a class="tile t-dataset" href="#dataset">
+        <img src="assets/drawings/pile.jpg" alt="Drawing of a pile of shoes">
+        <span>Dataset</span>
+      </a>
+      <a class="tile t-about" href="about.html">
+        <img src="assets/drawings/steps.jpg" alt="Three drawings of the same floor: bare, with a black blob, and with a pair of heels">
+        <span>About</span>
+      </a>
+      <a class="tile t-wall" href="#wall">
+        <img src="assets/drawings/doormat.jpg" alt="Drawing of shoes left on a doormat by a front door">
+        <span>Visitors</span>
+      </a>
+      <a class="tile t-try" href="#instructions">
+        <img src="assets/drawings/viewfinder.jpg" alt="Drawing of a pair of heels on a wooden floor, framed by viewfinder corner marks">
+        <span class="try-cap">
+          <strong>Show it some ground</strong>
+          <span>Photograph a floor and the model picks the shoe.</span>
+          <span class="arrow">Try it →</span>
+        </span>
+      </a>
     </div>
   </section>
 
   <!-- 2 INSTRUCTIONS ─────────────────────────────────────── -->
   <section class="screen" id="screen-instructions" data-screen="instructions" hidden>
-    <header class="bar">
-      <a class="btn" href="#home">Back</a>
+    <header class="top">
+      <a href="#home">← What I Stand On</a>
+      <span>Step 1 of 4</span>
     </header>
-    <h2>Before you take the photo</h2>
+    <h2 class="big">Before you take the photo</h2>
     <ol class="steps">
-      <li>Pick one of the printed grounds and slide it under the iPad.</li>
-      <li>Fill the square with ground only. Keep hands and other objects out of it.</li>
-      <li>Take the photo. A shoe will appear where the outline is.</li>
+      <li>
+        <div class="illus fan">
+          <!-- Stand-ins made from the dataset photos. Swap in the real printed grounds. -->
+          <img src="assets/grounds/leaves.jpg" alt="A printed square of fallen leaves">
+          <img src="assets/grounds/grass.jpg" alt="A printed square of grass">
+          <img src="assets/grounds/cement.jpg" alt="A printed square of cement">
+        </div>
+        <p>Pick one of the printed grounds and slide it under the iPad.</p>
+      </li>
+      <li>
+        <div class="illus">
+          <div class="framed">
+            <img src="assets/grounds/grass.jpg" alt="Grass filling the camera square, framed by corner marks">
+            <div class="corners" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          </div>
+        </div>
+        <p>Fill the square with ground only. Keep hands and other objects out of it.</p>
+      </li>
+      <li>
+        <div class="illus">
+          <img class="drawing" src="assets/drawings/steps.jpg" alt="Three drawings of the same floor: bare, with a black blob, and with a pair of heels">
+        </div>
+        <p>Take the photo. The model adds a shoe in the middle.</p>
+      </li>
     </ol>
     <div class="actions">
-      <a class="btn btn-solid btn-wide" href="#camera">Open camera</a>
+      <a class="btn btn-solid" href="#camera">Open camera →</a>
+      <button class="btn" data-upload>Upload a photo instead</button>
     </div>
   </section>
 
   <!-- 3 CAMERA ───────────────────────────────────────────── -->
-  <section class="screen dark" id="screen-camera" data-screen="camera" hidden>
-    <header class="bar">
-      <a class="btn" href="#instructions">Back</a>
-      <span class="bar-note">Fill the square with ground</span>
+  <section class="screen" id="screen-camera" data-screen="camera" hidden>
+    <header class="top">
+      <a href="#instructions">← Back</a>
+      <span>Step 2 of 4</span>
     </header>
-    <div class="viewfinder" id="viewfinder">
-      <video id="video" playsinline muted autoplay></video>
-      <!-- Guides are drawn on top of the video. They are not part of the photo. -->
-      <svg id="guides" viewBox="0 0 100 100" aria-hidden="true">
-        <rect id="guideSquare" fill="none"></rect>
-        <ellipse id="guideBlob" fill="none"></ellipse>
-      </svg>
-      <p class="viewfinder-msg" id="cameraMsg" role="status"></p>
+    <div class="two">
+      <div class="viewfinder" id="viewfinder">
+        <video id="video" playsinline muted autoplay></video>
+        <!-- The corner marks show the square that becomes the photo. They are not part of it. -->
+        <div class="corners" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <!-- Hidden by styles.css. Kept because main.js still positions them. -->
+        <svg class="guides" viewBox="0 0 100 100" aria-hidden="true">
+          <rect id="guideSquare" fill="none"></rect>
+          <ellipse id="guideBlob" fill="none"></ellipse>
+        </svg>
+        <p class="viewfinder-msg" id="cameraMsg" role="status"></p>
+      </div>
+      <div class="side">
+        <h2 class="big">Fill the square with ground</h2>
+        <p class="note">The corner marks are a guide, not part of the photo.</p>
+        <button class="shutter" id="shutterBtn" aria-label="Take the photo" disabled></button>
+        <button class="text-btn" data-upload>Upload a photo instead</button>
+      </div>
     </div>
-    <p class="caption">The dashed shapes are guides, not part of the photo. The shoe appears inside the oval.</p>
-    <div class="actions actions-center">
-      <button class="shutter" id="shutterBtn" aria-label="Take the photo" disabled></button>
+  </section>
+
+  <!-- 3b CROP AN UPLOADED PHOTO ──────────────────────────── -->
+  <section class="screen" id="screen-crop" data-screen="crop" hidden>
+    <header class="top">
+      <a href="#instructions">← Back</a>
+      <span>Step 2 of 4</span>
+    </header>
+    <div class="two">
+      <div class="viewfinder cropper">
+        <canvas id="cropCanvas" width="768" height="768" tabindex="0"
+          aria-label="Your photo. Drag to move it, or use the arrow keys."></canvas>
+        <!-- Hidden by styles.css. Kept because main.js still positions it. -->
+        <svg class="guides" viewBox="0 0 100 100" aria-hidden="true">
+          <ellipse id="cropBlob" fill="none"></ellipse>
+        </svg>
+      </div>
+      <div class="side">
+        <h2 class="big">Fill the square with ground</h2>
+        <p class="note">Drag the photo to move it. Pinch or use the slider to zoom.</p>
+        <label class="zoom">
+          <span>Zoom</span>
+          <input type="range" id="zoomRange" min="1" max="4" step="0.01" value="1">
+        </label>
+        <div class="actions">
+          <button class="btn btn-solid" id="useCropBtn">Use this crop →</button>
+          <button class="btn" data-upload>Choose another</button>
+        </div>
+      </div>
     </div>
   </section>
 
   <!-- 4 PREVIEW WITH BLOB ────────────────────────────────── -->
   <section class="screen" id="screen-preview" data-screen="preview" hidden>
-    <h2>This is what the model sees</h2>
-    <canvas class="frame frame-large" id="previewCanvas" width="256" height="256"
-      aria-label="Your photo of the ground with a black shape in the middle"></canvas>
-    <p class="caption">Your photo of the ground, with the shape the model was trained to replace with a shoe.</p>
-    <div class="actions">
-      <div class="row" id="previewButtons">
-        <a class="btn btn-wide" href="#camera">Retake</a>
-        <button class="btn btn-solid btn-wide" id="generateBtn">Generate</button>
+    <header class="top">
+      <a href="#home">← What I Stand On</a>
+      <span>Step 3 of 4</span>
+    </header>
+    <div class="two">
+      <canvas class="frame frame-large" id="previewCanvas" width="256" height="256"
+        aria-label="Your photo of the ground with a black shape in the middle"></canvas>
+      <div class="side">
+        <h2 class="big">This is what the model sees</h2>
+        <p class="note">Your photo of the ground, with the shape the model was trained to replace with a shoe.</p>
+        <div class="actions" id="previewButtons">
+          <button class="btn btn-solid" id="generateBtn">Generate</button>
+          <a class="btn" id="retakeBtn" href="#camera">Retake</a>
+        </div>
+        <p class="loading" id="generateMsg" role="status" aria-live="polite" hidden></p>
       </div>
-      <p class="loading" id="generateMsg" role="status" aria-live="polite" hidden></p>
+    </div>
+  </section>
+
+  <!-- 4b LOADING: shown while the model works ────────────── -->
+  <section class="screen" id="screen-loading" data-screen="loading" hidden>
+    <header class="top">
+      <span>What I Stand On</span>
+      <span>Working</span>
+    </header>
+    <div class="two" role="status">
+      <canvas class="frame wob" id="loadingCanvas" width="256" height="256"
+        aria-label="Your photo of the ground with the black shape in the middle"></canvas>
+      <div class="side">
+        <h2 class="big">Choosing a shoe</h2>
+        <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+        <p class="note">The model is looking at your ground. This takes a few seconds.</p>
+      </div>
     </div>
   </section>
 
   <!-- 5 RESULT ───────────────────────────────────────────── -->
   <section class="screen" id="screen-result" data-screen="result" hidden>
-    <h2>The shoe for this ground</h2>
-    <div class="pair">
+    <header class="top">
+      <a href="#home">← What I Stand On</a>
+      <span>Step 4 of 4</span>
+    </header>
+    <h2 class="big">The shoe for this ground</h2>
+    <div class="result-row">
       <figure>
         <canvas class="frame" id="resultPhoto" width="256" height="256" aria-label="Your photo of the ground"></canvas>
         <figcaption>Your ground</figcaption>
@@ -91,42 +220,57 @@
         <img class="frame" id="resultOutput" alt="Your ground with a shoe generated by the model">
         <figcaption>Generated</figcaption>
       </figure>
-    </div>
-    <p class="caption">Shown small on purpose. The model makes 256 by 256 pixel images.</p>
-    <div class="actions">
-      <button class="btn btn-solid btn-wide" id="postBtn">Post to the wall</button>
-      <div class="row">
-        <button class="btn btn-wide" id="saveBtn">Save</button>
-        <a class="btn btn-wide" href="#camera">Try another</a>
-        <button class="btn btn-wide" id="discardBtn">Discard</button>
+      <div class="actions actions-stack">
+        <button class="btn btn-solid" id="postBtn">Post to the wall</button>
+        <button class="btn" id="saveBtn">Save</button>
+        <a class="btn" href="#camera">Try another</a>
+        <button class="btn" id="discardBtn">Discard</button>
+        <p class="caption">Nothing is shared unless you tap Post.</p>
       </div>
-      <p class="caption caption-center">Nothing is shared unless you tap Post.</p>
     </div>
+    <p class="caption">The model makes 256 by 256 pixel images, so the result is soft up close.</p>
   </section>
 
   <!-- 6 WALL ─────────────────────────────────────────────── -->
-  <section class="screen dark wide" id="screen-wall" data-screen="wall" hidden>
-    <header class="bar">
-      <h2 class="bar-title">What I Stand On</h2>
-      <span class="bar-note">Made by visitors</span>
+  <section class="screen" id="screen-wall" data-screen="wall" hidden>
+    <header class="top">
+      <a href="#home">← What I Stand On</a>
+      <nav><a href="about.html">About</a><a href="#dataset">Dataset</a><a href="#instructions">Try it</a></nav>
     </header>
+    <div class="intro">
+      <img class="drawing" src="assets/drawings/doormat.jpg" alt="Drawing of shoes left on a doormat by a front door" width="200" style="transform: rotate(6deg)">
+      <div>
+        <h2 class="big">Left at the door</h2>
+        <p>Shoes the model chose for grounds that visitors photographed at the show.</p>
+      </div>
+    </div>
     <div class="grid" id="wallGrid"></div>
     <p class="empty" id="wallEmpty" hidden>Nothing has been posted yet.</p>
-    <div class="actions row wall-footer">
-      <a class="btn" href="#home">Back</a>
-      <button class="btn" id="clearWallBtn">Clear wall</button>
+    <div class="actions wall-footer">
+      <a class="btn" href="#instructions">Add yours →</a>
+      <button class="btn btn-small" id="clearWallBtn">Clear wall</button>
     </div>
   </section>
 
   <!-- 7 VIEW DATASET ─────────────────────────────────────── -->
-  <section class="screen wide" id="screen-dataset" data-screen="dataset" hidden>
-    <header class="bar">
-      <a class="btn" href="#home">Back</a>
-      <h2 class="bar-title">The dataset</h2>
+  <section class="screen" id="screen-dataset" data-screen="dataset" hidden>
+    <header class="top">
+      <a href="#home">← What I Stand On</a>
+      <nav><a href="about.html">About</a><a href="#wall">Visitors</a><a href="#instructions">Try it</a></nav>
     </header>
-    <p class="caption">1,457 pairs of my own photos. Left: what the model is shown. Right: what it learned to make. A sample of each shoe is shown here.</p>
+    <div class="intro">
+      <img class="drawing" src="assets/drawings/pile.jpg" alt="Drawing of a pile of shoes" width="280" style="transform: rotate(-5deg)">
+      <div>
+        <h2 class="big">Every pair, every floor</h2>
+        <p>1,457 pairs of my own photos. Left: what the model is shown. Right: what it learned to make. A sample of each shoe is shown here.</p>
+      </div>
+    </div>
     <div id="datasetList"></div>
   </section>
+
+  <!-- Used by every "Upload a photo" button -->
+  <input type="file" id="fileInput" accept="image/*" hidden>
+  <p class="toast" id="toast" role="status" aria-live="polite" hidden></p>
 
   <script src="./main.js"></script>
 </body>
