@@ -43,8 +43,8 @@ a:hover { color: var(--text); }
 
 img { max-width: 100%; }
 
-/* Drawings sit on the paper without a box around them */
-.drawing { mix-blend-mode: multiply; display: block; }
+/* Drawings are cut-out PNGs with a clear background */
+.drawing { display: block; }
 
 /* ── Screens ───────────────────────────────────────────── */
 
@@ -148,7 +148,7 @@ img { max-width: 100%; }
   text-transform: uppercase;
   transition: opacity 0.25s ease;
 }
-.tile img { mix-blend-mode: multiply; display: block; }
+.tile img { display: block; }
 
 /* Placed with calc, not a transform: a transform on the link would stop
    the drawing blending into the paper. */
@@ -166,16 +166,12 @@ img { max-width: 100%; }
 
 /* The big one: the way into the experience */
 .t-try { left: calc(46% - 170px); top: 418px; width: 340px; text-transform: none; letter-spacing: 0; }
-.t-try img { width: 300px; animation: nudge 2.8s ease-in-out infinite; }
+.t-try img { width: 300px; transform: rotate(-4deg); }
 .try-cap { display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; }
 .try-cap strong { font: 400 34px/1.1 var(--serif); color: var(--text); }
 .try-cap span { font-size: 14px; }
 .try-cap .arrow { color: var(--green); }
 
-@keyframes nudge {
-  0%, 100% { transform: rotate(-4deg) scale(1); }
-  50% { transform: rotate(-2.5deg) scale(1.04); }
-}
 
 /* The text in the middle. It swaps when a small drawing is hovered. */
 .hero {
@@ -445,5 +441,5 @@ img { max-width: 100%; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .t-try img, .wob, .dots i { animation: none; }
+  .wob, .dots i { animation: none; }
 }
