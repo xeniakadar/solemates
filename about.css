@@ -58,3 +58,7 @@
 .side-by-side { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; aspect-ratio: 1; align-content: center; }
 
 .stat { font-size: 16px; color: var(--muted); }
+
+/* Real photos on the About page */
+.photo { width: 100%; max-width: 380px; display: block; border-radius: 3px; justify-self: center; }
+.three img.wide { aspect-ratio: auto; }
