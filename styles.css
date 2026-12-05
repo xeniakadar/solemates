@@ -412,19 +412,32 @@ img { max-width: 100%; }
 
 /* ── Dataset ───────────────────────────────────────────── */
 
-#datasetList { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 36px 32px; }
-.shoe-group { display: flex; flex-direction: column; gap: 12px; }
-.pairs { display: flex; flex-wrap: wrap; gap: 14px; }
-.pair-small { display: flex; gap: 4px; }
-.pair-small img {
-  width: 140px;
-  height: 140px;
-  display: block;
-  background: var(--fill);
+#datasetList { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 36px 32px; }
+
+/* One square per shoe: the covered photo sits on top of the uncovered one
+   and fades away on hover or tap. */
+.shoe-tile {
+  position: relative;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
   border-radius: 3px;
+  overflow: hidden;
+  background: var(--fill);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
 }
-.pair-small:nth-child(odd) { transform: rotate(-1.5deg); }
-.pair-small:nth-child(even) { transform: rotate(1.5deg); }
+.shoe-tile img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; display: block; }
+.shoe-tile img:last-child { transition: opacity 0.3s ease; }
+.shoe-tile.open img:last-child { opacity: 0; }
+@media (hover: hover) {
+  .shoe-tile:hover img:last-child { opacity: 0; }
+}
+.shoe-tile:focus-visible { outline: 3px solid var(--green); outline-offset: 4px; }
+.shoe-tile:nth-child(4n + 1) { transform: rotate(-3deg); }
+.shoe-tile:nth-child(4n + 2) { transform: rotate(2deg) translateY(10px); }
+.shoe-tile:nth-child(4n + 3) { transform: rotate(-1deg) translateY(-6px); }
+.shoe-tile:nth-child(4n) { transform: rotate(4deg) translateY(8px); }
 
 /* ── Small screens: drawings stack in one column ───────── */
 
@@ -437,7 +450,6 @@ img { max-width: 100%; }
   .hero-text h1, .hero-text h2 { white-space: normal; }
   .btn { min-height: 56px; padding: 0 22px; font-size: 17px; }
   .steps li { font-size: 19px; }
-  .pair-small img { width: 110px; height: 110px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

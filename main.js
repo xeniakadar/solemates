@@ -589,29 +589,26 @@ async function loadDataset() {
   if (datasetLoaded) return;
   const list = $("datasetList");
   try {
-    const pairs = await (await fetch("assets/dataset/manifest.json")).json();
+    const pairs = await (await fetch("assets/dataset/manifest.json", { cache: "no-cache" })).json();
     const byShoe = {};
     pairs.forEach((p) => (byShoe[p.shoe] = byShoe[p.shoe] || []).push(p));
 
+    // One square per shoe. It shows the ground the way the model sees it
+    // (shoe covered); hovering or tapping uncovers the shoe.
     Object.keys(byShoe).forEach((shoe) => {
-      const group = document.createElement("section");
-      group.className = "shoe-group";
-      const row = document.createElement("div");
-      row.className = "pairs";
-      byShoe[shoe].forEach((p) => {
-        const pair = document.createElement("div");
-        pair.className = "pair-small";
-        [["a", "with the shoe covered"], ["b", "on the ground"]].forEach(([side, what]) => {
-          const img = document.createElement("img");
-          img.src = p[side];
-          img.loading = "lazy";
-          img.alt = `A pair of shoes ${what}`;
-          pair.appendChild(img);
-        });
-        row.appendChild(pair);
+      const p = byShoe[shoe][0];
+      const tile = document.createElement("button");
+      tile.type = "button";
+      tile.className = "shoe-tile";
+      [["b", "A pair of shoes on the ground"], ["a", "The same ground with the shoes covered"]].forEach(([side, alt]) => {
+        const img = document.createElement("img");
+        img.src = p[side];
+        img.loading = "lazy";
+        img.alt = alt;
+        tile.appendChild(img);
       });
-      group.append(row);
-      list.appendChild(group);
+      tile.addEventListener("click", () => tile.classList.toggle("open"));
+      list.appendChild(tile);
     });
     datasetLoaded = true;
   } catch (err) {
