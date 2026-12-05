@@ -584,7 +584,6 @@ function clearWall() {
 
 // ── Dataset ────────────────────────────────────────────────────────
 
-const pretty = (s) => s.replace(/_/g, " ");
 
 async function loadDataset() {
   if (datasetLoaded) return;
@@ -597,8 +596,6 @@ async function loadDataset() {
     Object.keys(byShoe).forEach((shoe) => {
       const group = document.createElement("section");
       group.className = "shoe-group";
-      const h = document.createElement("h3");
-      h.textContent = pretty(shoe);
       const row = document.createElement("div");
       row.className = "pairs";
       byShoe[shoe].forEach((p) => {
@@ -608,12 +605,12 @@ async function loadDataset() {
           const img = document.createElement("img");
           img.src = p[side];
           img.loading = "lazy";
-          img.alt = `${pretty(shoe)} ${what}`;
+          img.alt = `A pair of shoes ${what}`;
           pair.appendChild(img);
         });
         row.appendChild(pair);
       });
-      group.append(h, row);
+      group.append(row);
       list.appendChild(group);
     });
     datasetLoaded = true;

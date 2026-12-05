@@ -6,7 +6,7 @@ The exhibition experience, built on the class pix2pix template (original templat
 - `about.html` + `about.css`: the about page the QR code points to.
 - `assets/shoes.pict`: the trained model. `assets/overlay.png`: the blob stamped on every photo before it goes to the model.
 - `assets/drawings/`: the crayon drawings used on the home screen and page headings. `assets/grounds/`: the three ground pictures on the instructions screen (stand-ins made from dataset photos; replace with the real printed grounds).
-- `assets/dataset/`: 26 sample pairs (two per shoe) for the dataset screen, listed in `manifest.json`.
+- `assets/dataset/`: 29 sample pairs (two per shoe, one for the three newest) for the dataset screen, listed in `manifest.json`.
 - Settings (model path, camera, guide size, dither, wall size) are at the top of `main.js`.
 - The wall is stored in the browser (`localStorage`), so it only shows posts made on the same device.
 

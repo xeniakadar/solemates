@@ -128,5 +128,20 @@
   "shoe": "zara",
   "a": "assets/dataset/zara_2_a.jpg",
   "b": "assets/dataset/zara_2_b.jpg"
+ },
+ {
+  "shoe": "men",
+  "a": "assets/dataset/men_1_a.jpg",
+  "b": "assets/dataset/men_1_b.jpg"
+ },
+ {
+  "shoe": "nike",
+  "a": "assets/dataset/nike_1_a.jpg",
+  "b": "assets/dataset/nike_1_b.jpg"
+ },
+ {
+  "shoe": "olga",
+  "a": "assets/dataset/olga_1_a.jpg",
+  "b": "assets/dataset/olga_1_b.jpg"
  }
 ]
