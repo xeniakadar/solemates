@@ -148,6 +148,9 @@ img { max-width: 100%; }
   transition: opacity 0.25s ease;
 }
 .tile img { display: block; }
+/* Labels under the drawings: regular weight, bold while the drawing is hovered */
+.tile > span:not(.try-btn) { font-weight: 400; transition: font-weight 0.2s ease; }
+.tile:hover > span:not(.try-btn), .tile:focus-visible > span:not(.try-btn) { font-weight: 700; }
 
 .t-dataset { left: 20%; top: 20px; }
 .t-dataset img { width: 260px; transform: rotate(-4deg); }
@@ -159,7 +162,7 @@ img { max-width: 100%; }
 
 .t-about { left: 9%; top: 500px; }
 .t-about img { width: 210px; transform: rotate(3deg); }
-.t-about > span { transform: translate(-30px, 4px); }
+.t-about > span { transform: translate(0, 4px); }
 
 /* The big one: the way into the experience */
 .t-try { left: calc(50% - 160px); top: 440px; width: 320px; gap: 16px; }
