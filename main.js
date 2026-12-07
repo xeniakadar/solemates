@@ -42,8 +42,8 @@ const WALL_KEY = "what-i-stand-on-wall";
 // Shared wall. Leave both empty and the wall only shows posts made on this
 // device. Fill them in (Supabase project URL and publishable key, see README)
 // and every device shows the same wall.
-const SUPABASE_URL = "";
-const SUPABASE_KEY = "";
+const SUPABASE_URL = "https://ljgpirvdgurvunorhgzq.supabase.co";
+const SUPABASE_KEY = "sb_publishable_k62eNhntbDxu8pPNLrq7Eg_P_0R3f93";
 const WALL_TABLE = "wall_posts";
 
 // ═══════════════════════════════════════════════════════════════════

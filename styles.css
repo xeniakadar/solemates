@@ -560,3 +560,13 @@ img { max-width: 100%; }
 @media (prefers-reduced-motion: reduce) {
   .wob, .dots i { animation: none; }
 }
+
+/* ── TEMPORARY: straight pictures while generating ──────
+   Removes the tilt from the preview, loading and result pictures so they sit
+   straight and line up. Delete this whole block to get the tilt back. */
+.frame-large,
+.result-row figure:nth-child(1),
+.result-row figure:nth-child(2) { transform: none; }
+.wob { animation: none; transform: none; }
+.result-row { align-items: flex-start; }
+/* ── end of temporary block ── */
