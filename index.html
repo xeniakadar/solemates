@@ -24,11 +24,10 @@
     </header>
 
     <div class="scatter">
-      <!-- The text in the middle. Hovering a small drawing swaps it (see styles.css). -->
+      <!-- The text in the middle. Hovering one of the four big drawings swaps it (see styles.css). -->
       <div class="hero">
         <div class="hero-text hero-default">
-          <h1>What I Stand On</h1>
-          <p>A small model that learned which of my shoes goes with which ground.</p>
+          <h1>An exploration of the ground I stand on.</h1>
         </div>
         <div class="hero-text hero-about" aria-hidden="true">
           <h2>You can't layer shoes</h2>
@@ -47,23 +46,33 @@
         </div>
       </div>
 
+      <!-- Little pieces of ground. Decoration only: not links, no hover. -->
+      <img class="bit bit-leaf-a" src="assets/drawings/leaf-1.svg" alt="" aria-hidden="true">
+      <img class="bit bit-leaf-b" src="assets/drawings/leaf-2.svg" alt="" aria-hidden="true">
+      <img class="bit bit-leaf-c" src="assets/drawings/leaf-3.svg" alt="" aria-hidden="true">
+      <img class="bit bit-leaf-d" src="assets/drawings/leaf-1.svg" alt="" aria-hidden="true">
+      <img class="bit bit-grass" src="assets/drawings/grass.svg" alt="" aria-hidden="true">
+      <img class="bit bit-rock" src="assets/drawings/rock.svg" alt="" aria-hidden="true">
+      <img class="bit bit-pebbles" src="assets/drawings/pebbles.svg" alt="" aria-hidden="true">
+      <img class="bit bit-wood" src="assets/drawings/wood.svg" alt="" aria-hidden="true">
+      <img class="bit bit-blanket" src="assets/drawings/blanket.svg" alt="" aria-hidden="true">
+
       <a class="tile t-dataset" href="#dataset">
-        <img src="assets/drawings/pile.png" alt="Drawing of a pile of shoes">
+        <img src="assets/drawings/pile.svg" alt="Drawing of a pile of shoes">
         <span>Dataset</span>
       </a>
-      <a class="tile t-about" href="about.html">
-        <img src="assets/drawings/steps.png" alt="Three drawings of the same floor: bare, with a black blob, and with a pair of heels">
-        <span>About</span>
-      </a>
       <a class="tile t-wall" href="#wall">
-        <img src="assets/drawings/doormat.png" alt="Drawing of shoes left on a doormat by a front door">
+        <img src="assets/drawings/doormat.svg" alt="Drawing of shoes left on a doormat by a front door">
         <span>Visitors</span>
       </a>
+      <a class="tile t-about" href="about.html">
+        <img src="assets/drawings/camera.svg" alt="Drawing of a camera">
+        <span>About</span>
+      </a>
       <a class="tile t-try" href="#instructions">
-        <img src="assets/drawings/viewfinder.png" alt="Drawing of a pair of heels on a wooden floor, framed by viewfinder corner marks">
+        <img src="assets/drawings/viewfinder.svg" alt="Drawing of a pair of heels on a wooden floor, framed by viewfinder corner marks">
         <span class="try-cap">
           <strong>Show it some ground</strong>
-          <span>Photograph a floor and the model picks the shoe.</span>
           <span class="arrow">Try it →</span>
         </span>
       </a>
@@ -238,7 +247,7 @@
       <nav><a href="about.html">About</a><a href="#dataset">Dataset</a><a href="#instructions">Try it</a></nav>
     </header>
     <div class="intro">
-      <img class="drawing" src="assets/drawings/doormat.png" alt="Drawing of shoes left on a doormat by a front door" width="200" style="transform: rotate(6deg)">
+      <img class="drawing" src="assets/drawings/doormat.svg" alt="Drawing of shoes left on a doormat by a front door" width="200" style="transform: rotate(6deg)">
       <div>
         <h2 class="big">Left at the door</h2>
         <p>Shoes the model chose for grounds that visitors photographed at the show.</p>
@@ -259,7 +268,7 @@
       <nav><a href="about.html">About</a><a href="#wall">Visitors</a><a href="#instructions">Try it</a></nav>
     </header>
     <div class="intro">
-      <img class="drawing" src="assets/drawings/pile.png" alt="Drawing of a pile of shoes" width="280" style="transform: rotate(-5deg)">
+      <img class="drawing" src="assets/drawings/pile.svg" alt="Drawing of a pile of shoes" width="280" style="transform: rotate(-5deg)">
       <div>
         <h2 class="big">Every pair, every floor</h2>
         <p>1,795 pairs of my own photos. Here is one of each shoe, shown the way the model sees it: the ground, with the shoe covered. Tap or hover over a ground to see the shoe that belongs on it.</p>

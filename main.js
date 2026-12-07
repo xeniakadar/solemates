@@ -39,6 +39,13 @@ const WALL_MAX = 60;
 const WALL_REFRESH_MS = 3000;
 const WALL_KEY = "what-i-stand-on-wall";
 
+// Shared wall. Leave both empty and the wall only shows posts made on this
+// device. Fill them in (Supabase project URL and publishable key, see README)
+// and every device shows the same wall.
+const SUPABASE_URL = "";
+const SUPABASE_KEY = "";
+const WALL_TABLE = "wall_posts";
+
 // ═══════════════════════════════════════════════════════════════════
 
 const SIZE = 256; // the size the model works at
@@ -503,7 +510,7 @@ function discardResult() {
   go("home");
 }
 
-function postResult() {
+async function postResult() {
   if (!session.output) return;
   // Stored as a small JPEG so many posts fit.
   const c = document.createElement("canvas");
@@ -511,19 +518,23 @@ function postResult() {
   const img = $("resultOutput");
   c.getContext("2d").drawImage(img, 0, 0, SIZE, SIZE);
 
-  const posts = readWall();
-  posts.unshift({ id: Date.now(), img: c.toDataURL("image/jpeg", 0.85) });
-  if (!writeWall(posts.slice(0, WALL_MAX))) {
-    $("postBtn").textContent = "Could not post";
+  const btn = $("postBtn");
+  btn.disabled = true;
+  btn.textContent = "Posting…";
+  const ok = await addToWall(c.toDataURL("image/jpeg", 0.85));
+  btn.disabled = false;
+  if (!ok) {
+    btn.textContent = "Could not post. Try again";
     return;
   }
   session.photo = session.input = session.output = null;
+  wallSignature = null; // so the wall redraws with the new post
   go("wall");
 }
 
 // ── Wall ───────────────────────────────────────────────────────────
-// Posts are kept in this browser's storage, so the wall shows what was made
-// on THIS device. A wall shared between devices needs a backend (see notes).
+// Without the Supabase settings at the top of this file, posts are kept in
+// this browser's storage, so the wall shows what was made on THIS device.
 
 function readWall() {
   try {
@@ -543,24 +554,90 @@ function writeWall(posts) {
   }
 }
 
-let wallSignature = null;
+// ── Shared wall (Supabase) ─────────────────────────────────────────
+// Plain web requests to the project's table. No library needed.
 
-function renderWall() {
-  const posts = readWall(); // newest first
-  const signature = posts.map((p) => p.id).join(",");
-  if (signature === wallSignature) return;
-  wallSignature = signature;
+const wallIsShared = () => Boolean(SUPABASE_URL && SUPABASE_KEY);
 
-  const grid = $("wallGrid");
-  grid.innerHTML = "";
-  posts.forEach((p) => {
-    const img = document.createElement("img");
-    img.src = p.img;
-    img.alt = "A shoe generated for a visitor's photo of the ground";
-    grid.appendChild(img);
+function wallRequest(query, options = {}) {
+  return fetch(`${SUPABASE_URL}/rest/v1/${WALL_TABLE}${query}`, {
+    ...options,
+    headers: {
+      apikey: SUPABASE_KEY,
+      Authorization: `Bearer ${SUPABASE_KEY}`,
+      "Content-Type": "application/json",
+      ...(options.headers || {}),
+    },
   });
-  $("wallEmpty").hidden = posts.length > 0;
-  $("clearWallBtn").hidden = posts.length === 0;
+}
+
+// Saves one post. Returns true if it worked.
+async function addToWall(img) {
+  if (!wallIsShared()) {
+    const posts = readWall();
+    posts.unshift({ id: Date.now(), img });
+    return writeWall(posts.slice(0, WALL_MAX));
+  }
+  try {
+    const res = await wallRequest("", {
+      method: "POST",
+      headers: { Prefer: "return=minimal" },
+      body: JSON.stringify({ img }),
+    });
+    if (!res.ok) console.warn("Could not post to the wall", res.status, await res.text());
+    return res.ok;
+  } catch (err) {
+    console.warn("Could not post to the wall", err);
+    return false;
+  }
+}
+
+let wallSignature = null;
+let wallBusy = false;
+
+async function renderWall() {
+  if (wallBusy) return;
+  wallBusy = true;
+  try {
+    let posts; // newest first
+    if (wallIsShared()) {
+      // Ask for the list of ids first. The pictures are only downloaded
+      // when that list has changed, so checking every few seconds is cheap.
+      const latest = `&order=id.desc&limit=${WALL_MAX}`;
+      const ids = await (await wallRequest(`?select=id${latest}`)).json();
+      const signature = ids.map((p) => p.id).join(",");
+      if (signature === wallSignature) return;
+      posts = await (await wallRequest(`?select=id,img${latest}`)).json();
+      wallSignature = signature;
+    } else {
+      posts = readWall();
+      const signature = posts.map((p) => p.id).join(",");
+      if (signature === wallSignature) return;
+      wallSignature = signature;
+    }
+
+    const grid = $("wallGrid");
+    grid.innerHTML = "";
+    posts.forEach((p) => {
+      const img = document.createElement("img");
+      img.src = p.img;
+      img.alt = "A shoe generated for a visitor's photo of the ground";
+      grid.appendChild(img);
+    });
+    $("wallEmpty").textContent = "Nothing has been posted yet.";
+    $("wallEmpty").hidden = posts.length > 0;
+    // A shared wall is cleared from the Supabase dashboard, not by visitors.
+    $("clearWallBtn").hidden = wallIsShared() || posts.length === 0;
+  } catch (err) {
+    console.warn("Could not load the wall", err);
+    if (wallSignature === null) {
+      $("wallEmpty").textContent = "The wall could not be loaded. Check the internet connection.";
+      $("wallEmpty").hidden = false;
+      $("clearWallBtn").hidden = true;
+    }
+  } finally {
+    wallBusy = false;
+  }
 }
 
 // Two taps to clear, so it can't happen by accident.

@@ -133,10 +133,11 @@ img { max-width: 100%; }
 
 /* ── Home: drawings scattered around the title ─────────── */
 
-.scatter { position: relative; width: 100%; max-width: 1100px; height: 860px; margin: 0 auto; }
+.scatter { position: relative; width: 100%; max-width: 1280px; height: 830px; margin: 0 auto; }
 
 .tile {
   position: absolute;
+  z-index: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -150,55 +151,65 @@ img { max-width: 100%; }
 }
 .tile img { display: block; }
 
-/* Placed with calc, not a transform: a transform on the link would stop
-   the drawing blending into the paper. */
-.t-dataset { left: calc(43% - 125px); top: 0; }
-.t-dataset img { width: 250px; transform: rotate(-6deg); }
-.t-dataset > span { transform: translateX(34px); }
+.t-dataset { left: 20%; top: 20px; }
+.t-dataset img { width: 260px; transform: rotate(-4deg); }
+.t-dataset > span { transform: translateX(30px); }
 
-.t-about { left: 5%; top: 285px; }
-.t-about img { width: 240px; transform: rotate(5deg); }
-.t-about > span { transform: translate(-40px, 6px); }
+.t-wall { right: 4%; top: 0; }
+.t-wall img { width: 300px; transform: rotate(5deg); }
+.t-wall > span { transform: translate(18px, 6px); }
 
-.t-wall { right: 1.5%; top: 120px; }
-.t-wall img { width: 170px; transform: rotate(7deg); }
-.t-wall > span { transform: translate(22px, 8px); }
+.t-about { left: 9%; top: 500px; }
+.t-about img { width: 210px; transform: rotate(3deg); }
+.t-about > span { transform: translate(-30px, 4px); }
 
 /* The big one: the way into the experience */
-.t-try { left: calc(46% - 170px); top: 418px; width: 340px; text-transform: none; letter-spacing: 0; }
-.t-try img { width: 300px; transform: rotate(-4deg); }
-.try-cap { display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; }
-.try-cap strong { font: 400 34px/1.1 var(--serif); color: var(--text); }
-.try-cap span { font-size: 14px; }
-.try-cap .arrow { color: var(--green); }
+.t-try { left: calc(47% - 160px); top: 440px; width: 320px; text-transform: none; letter-spacing: 0; }
+.t-try img { width: 270px; transform: rotate(-4deg); }
+.try-cap { display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; }
+.try-cap strong { font: 400 30px/1.1 var(--serif); color: var(--text); }
+.try-cap .arrow { font-size: 14px; color: var(--green); }
 
+/* Little pieces of ground scattered around. Decoration only. */
+.bit { position: absolute; pointer-events: none; user-select: none; }
+.bit-leaf-a { left: 49%; top: 44px; width: 38px; transform: rotate(-20deg); }
+.bit-leaf-b { left: 57%; top: 236px; width: 34px; transform: rotate(35deg); }
+.bit-leaf-c { left: 12%; top: 150px; width: 30px; }
+.bit-leaf-d { right: 23%; top: 762px; width: 28px; transform: rotate(100deg); }
+.bit-grass { left: 5%; top: 350px; width: 74px; }
+.bit-rock { right: 17%; top: 520px; width: 84px; }
+.bit-pebbles { right: 31%; top: 650px; width: 50px; }
+.bit-wood { left: 25%; top: 716px; width: 116px; }
+.bit-blanket { right: 5%; top: 636px; width: 190px; }
 
-/* The text in the middle. It swaps when a small drawing is hovered. */
+/* The line in the middle. It swaps when one of the four drawings is hovered. */
 .hero {
   position: absolute;
-  left: 52%;
-  top: 228px;
+  left: 50%;
+  top: 322px;
   transform: translateX(-50%);
-  width: min(460px, 40%);
-  min-height: 150px;
+  width: min(780px, 72%);
+  min-height: 96px;
   display: flex;
   align-items: center;
   justify-content: center;
   text-align: center;
 }
-.hero-text { display: none; flex-direction: column; align-items: center; gap: 12px; }
-.hero-text h1, .hero-text h2 { white-space: nowrap; }
-.hero-text p { font-size: 14px; line-height: 1.6; color: var(--muted); }
+.hero-text { display: none; flex-direction: column; align-items: center; gap: 8px; }
+.hero-text h1, .hero-text h2 { font-size: clamp(28px, 3.5vw, 46px); white-space: nowrap; }
+.hero-text p { font-size: 14px; line-height: 1.5; color: var(--muted); }
 .hero-text .arrow { font-size: 13px; color: var(--green); }
 .hero-default { display: flex; }
 
 @media (hover: hover) {
   .scatter:has(.tile:hover) .tile:not(:hover) { opacity: 0.12; }
+  .scatter:has(.tile:hover) .bit { opacity: 0.25; }
   .scatter:has(.t-about:hover, .t-dataset:hover, .t-wall:hover) .hero-default { display: none; }
   .scatter:has(.t-about:hover) .hero-about,
   .scatter:has(.t-dataset:hover) .hero-dataset,
   .scatter:has(.t-wall:hover) .hero-wall { display: flex; }
 }
+.bit { transition: opacity 0.25s ease; }
 
 /* ── Instructions: three illustrated steps ─────────────── */
 
@@ -439,6 +450,13 @@ img { max-width: 100%; }
 .shoe-tile:nth-child(4n + 3) { transform: rotate(-1deg) translateY(-6px); }
 .shoe-tile:nth-child(4n) { transform: rotate(4deg) translateY(8px); }
 
+/* Narrower screens (iPad): give the big drawing more room */
+@media (max-width: 1150px) {
+  .bit-wood { display: none; }
+  .t-about { left: 3%; }
+  .t-about img { width: 180px; }
+}
+
 /* ── Small screens: drawings stack in one column ───────── */
 
 @media (max-width: 860px) {
@@ -447,6 +465,7 @@ img { max-width: 100%; }
   .scatter .tile, .scatter .hero { position: static; transform: none; width: auto; max-width: 92%; }
   .scatter .hero { order: -2; }
   .scatter .t-try { order: -1; }
+  .bit { display: none; }
   .hero-text h1, .hero-text h2 { white-space: normal; }
   .btn { min-height: 56px; padding: 0 22px; font-size: 17px; }
   .steps li { font-size: 19px; }

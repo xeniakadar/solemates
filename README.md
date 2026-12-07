@@ -8,7 +8,7 @@ The exhibition experience, built on the class pix2pix template (original templat
 - `assets/drawings/`: the crayon drawings used on the home screen and page headings. `assets/grounds/`: the three ground pictures on the instructions screen (stand-ins made from dataset photos; replace with the real printed grounds).
 - `assets/dataset/`: 29 sample pairs (two per shoe, one for the three newest) for the dataset screen, listed in `manifest.json`.
 - Settings (model path, camera, guide size, dither, wall size) are at the top of `main.js`.
-- The wall is stored in the browser (`localStorage`), so it only shows posts made on the same device.
+- The wall: with `SUPABASE_URL` and `SUPABASE_KEY` empty at the top of `main.js`, posts are stored in the browser (`localStorage`) and only show on the same device. To share the wall between devices, create a Supabase project, run `supabase-setup.sql` in its SQL Editor, then paste the project URL and the publishable key into those two settings. Remove unwanted posts in Supabase's Table Editor.
 
 Run it with Live Server or `python3 -m http.server 8000`, as described below.
 
