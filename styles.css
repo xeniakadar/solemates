@@ -188,6 +188,8 @@ img { max-width: 100%; }
 .bit-leaf-c { left: 12%; top: 150px; width: 36px; }
 .bit-leaf-e { right: 5%; top: 560px; width: 40px; transform: rotate(-30deg); }
 .bit-leaf-d { right: 23%; top: 762px; width: 40px; transform: rotate(100deg); }
+.bit-hydrant { left: 3%; top: 18px; width: 78px; transform: rotate(-3deg); }
+.bit-grass-b { right: 2%; top: 404px; width: 84px; transform: scaleX(-1) rotate(-4deg); }
 .bit-grass { left: 5%; top: 330px; width: 100px; }
 .bit-rock { right: 15%; top: 478px; width: 140px; transform: rotate(-4deg); }
 .bit-pebbles { right: 28%; top: 660px; width: 64px; }
