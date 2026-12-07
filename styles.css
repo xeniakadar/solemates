@@ -11,7 +11,7 @@
   --dark-fill: #3a3632;
   --pad: 32px;
   --serif: "Instrument Serif", Georgia, serif;
-  --mono: "Xanh Mono", "Courier New", Courier, monospace;
+  --mono: "Lora", Georgia, "Times New Roman", serif;
   /* hand-drawn looking corners for buttons */
   --sketch: 255px 15px 225px 15px / 15px 225px 15px 255px;
 }
@@ -141,9 +141,9 @@ img { max-width: 100%; }
   flex-direction: column;
   align-items: center;
   gap: 12px;
-  color: var(--muted);
+  color: var(--text);
   text-decoration: none;
-  font-size: 16px;
+  font-size: 19px;
   letter-spacing: 0.02em;
   transition: opacity 0.25s ease;
 }
@@ -162,21 +162,32 @@ img { max-width: 100%; }
 .t-about > span { transform: translate(-30px, 4px); }
 
 /* The big one: the way into the experience */
-.t-try { left: calc(47% - 160px); top: 440px; width: 320px; text-transform: none; letter-spacing: 0; }
+.t-try { left: calc(50% - 160px); top: 440px; width: 320px; gap: 16px; }
 .t-try img { width: 270px; transform: rotate(-4deg); }
-.try-cap { display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; }
-.try-cap strong { font: 400 30px/1.1 var(--serif); color: var(--text); }
-.try-cap .arrow { font-size: 14px; color: var(--green); }
+.try-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 50px;
+  padding: 0 28px;
+  border: 1.5px solid var(--text);
+  border-radius: var(--sketch);
+  background: var(--text);
+  color: var(--bg);
+  font-size: 19px;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+.t-try:hover .try-btn { background: var(--green); border-color: var(--green); }
 
 /* Little pieces of ground scattered around. Decoration only. */
 .bit { position: absolute; pointer-events: none; user-select: none; }
 .bit-leaf-a { left: 49%; top: 44px; width: 48px; transform: rotate(-20deg); }
 .bit-leaf-b { left: 57%; top: 212px; width: 40px; transform: rotate(35deg); }
 .bit-leaf-c { left: 12%; top: 150px; width: 36px; }
+.bit-leaf-e { right: 5%; top: 560px; width: 40px; transform: rotate(-30deg); }
 .bit-leaf-d { right: 23%; top: 762px; width: 40px; transform: rotate(100deg); }
 .bit-grass { left: 5%; top: 330px; width: 100px; }
 .bit-rock { right: 15%; top: 478px; width: 140px; transform: rotate(-4deg); }
-.bit-pebbles { right: 31%; top: 650px; width: 64px; }
+.bit-pebbles { right: 28%; top: 660px; width: 64px; }
 .bit-wood { left: 22%; top: 722px; width: 140px; }
 .bit-blanket { right: 4%; top: 640px; width: 230px; }
 
@@ -196,16 +207,17 @@ img { max-width: 100%; }
 .hero-text { display: none; flex-direction: column; align-items: center; gap: 8px; }
 .hero-text h1, .hero-text h2 { font-size: clamp(28px, 3.5vw, 46px); white-space: nowrap; }
 .hero-text p { font-size: 14px; line-height: 1.5; color: var(--muted); }
-.hero-text .arrow { font-size: 13px; color: var(--green); }
+.hero-text .arrow { font-size: 17px; color: var(--green); }
 .hero-default { display: flex; }
 
 @media (hover: hover) {
   .scatter:has(.tile:hover) .tile:not(:hover) { opacity: 0.12; }
   .scatter:has(.tile:hover) .bit { opacity: 0.25; }
-  .scatter:has(.t-about:hover, .t-dataset:hover, .t-wall:hover) .hero-default { display: none; }
+  .scatter:has(.t-about:hover, .t-dataset:hover, .t-wall:hover, .t-try:hover) .hero-default { display: none; }
   .scatter:has(.t-about:hover) .hero-about,
   .scatter:has(.t-dataset:hover) .hero-dataset,
-  .scatter:has(.t-wall:hover) .hero-wall { display: flex; }
+  .scatter:has(.t-wall:hover) .hero-wall,
+  .scatter:has(.t-try:hover) .hero-try { display: flex; }
 }
 .bit { transition: opacity 0.25s ease; }
 
