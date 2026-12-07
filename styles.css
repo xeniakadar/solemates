@@ -475,14 +475,86 @@ img { max-width: 100%; }
 
 @media (max-width: 860px) {
   :root { --pad: 22px; }
-  .scatter { height: auto; display: flex; flex-direction: column; align-items: center; gap: 44px; }
-  .scatter .tile, .scatter .hero { position: static; transform: none; width: auto; max-width: 92%; }
-  .scatter .hero { order: -2; }
-  .scatter .t-try { order: -1; }
-  .bit { display: none; }
-  .hero-text h1, .hero-text h2 { white-space: normal; }
   .btn { min-height: 56px; padding: 0 22px; font-size: 17px; }
   .steps li { font-size: 19px; }
+
+  /* Home on a phone: headline, the shoes drawing and its button first,
+     then the three other drawings in one row. */
+  .scatter {
+    height: auto;
+    max-width: 520px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    align-items: end;
+    gap: 26px 8px;
+    padding-bottom: 56px;
+  }
+  .scatter .tile, .scatter .hero { position: static; transform: none; width: auto; }
+  .scatter .hero { grid-column: 1 / -1; order: -3; min-height: 0; margin-top: 6px; }
+  .hero-text h1, .hero-text h2 { white-space: normal; font-size: clamp(30px, 8.6vw, 44px); line-height: 1.05; }
+
+  .scatter .t-try { grid-column: 1 / -1; order: -2; gap: 18px; margin-bottom: 18px; }
+  .t-try img { width: min(62vw, 280px); }
+  .try-btn { width: min(100%, 360px); justify-content: center; min-height: 58px; font-size: 20px; }
+
+  .t-dataset, .t-wall, .t-about { gap: 8px; font-size: 16px; }
+  .t-dataset img, .t-wall img, .t-about img { width: min(100%, 120px); }
+  .t-dataset > span, .t-wall > span, .t-about > span { transform: none; }
+
+  /* A few small pieces stay, tucked beside the shoes drawing */
+  .bit { display: none; }
+  .bit-leaf-a, .bit-leaf-c, .bit-grass, .bit-pebbles, .bit-leaf-d { display: block; }
+  .bit-leaf-a { left: auto; right: 2%; top: 118px; width: 34px; }
+  .bit-leaf-c { left: 3%; top: 150px; width: 28px; }
+  .bit-grass { left: 0; top: calc(44px + min(62vw, 280px)); width: 52px; }
+  .bit-pebbles { right: 1%; top: calc(56px + min(62vw, 280px)); width: 36px; }
+  .bit-leaf-d { right: auto; left: 46%; top: auto; bottom: 4px; width: 34px; }
+}
+
+/* ── Phones: the Try-it screens ─────────────────────────
+   Some wording differs between the iPad on its stand and a visitor's phone:
+   .on-tablet text shows on wide screens, .on-phone text on phones. */
+
+.on-phone { display: none; }
+
+@media (max-width: 600px) {
+  .on-tablet { display: none; }
+  .on-phone { display: inline; }
+
+  h2.big { font-size: 38px; }
+  .note { font-size: 17px; }
+  .actions { gap: 12px; }
+  .actions .btn { flex: 1 1 auto; }
+  .two { gap: 22px; }
+  .two .side { gap: 16px; }
+  .two .side .actions { align-self: stretch; }
+
+  /* Instructions: each step is one row, picture on the left */
+  .steps { grid-template-columns: 1fr; gap: 20px; }
+  .steps li { grid-template-columns: 104px auto 1fr; align-items: center; gap: 0 12px; font-size: 18px; line-height: 1.4; }
+  .steps li::before { font-size: 44px; }
+  .illus { grid-column: auto; width: 104px; height: 104px; }
+  .illus .drawing { width: 104px; height: 104px; max-width: none; object-fit: cover; object-position: 100% 50%; }
+  .fan img { width: 60px; height: 60px; border-width: 3px; }
+  .fan img:nth-child(1) { left: 0; top: 18px; }
+  .fan img:nth-child(2) { left: 30px; top: 2px; }
+  .fan img:nth-child(3) { left: 44px; top: 42px; }
+  .framed { width: 92px; height: 92px; }
+  .framed .corners { inset: 8px; }
+  .framed .corners i { width: 16px; height: 16px; }
+  .framed .corners i:nth-child(n) { border-width: 0; }
+  .framed .corners i:nth-child(1) { border-left-width: 4px; border-top-width: 4px; }
+  .framed .corners i:nth-child(2) { border-right-width: 4px; border-top-width: 4px; }
+  .framed .corners i:nth-child(3) { border-left-width: 4px; border-bottom-width: 4px; }
+  .framed .corners i:nth-child(4) { border-right-width: 4px; border-bottom-width: 4px; }
+
+  /* Camera: shutter in the middle, under the picture */
+  .screen[data-screen="camera"] .side { align-items: center; text-align: center; }
+
+  /* Result: your ground and the generated shoe side by side */
+  .result-row { gap: 20px 12px; }
+  .result-row figure { flex: 1 1 0; }
+  .result-row .actions { flex: 1 1 100%; }
 }
 
 @media (prefers-reduced-motion: reduce) {
