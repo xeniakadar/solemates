@@ -11,7 +11,7 @@
   --dark-fill: #3a3632;
   --pad: 32px;
   --serif: "Instrument Serif", Georgia, serif;
-  --mono: "DM Mono", ui-monospace, Menlo, monospace;
+  --mono: "Xanh Mono", "Courier New", Courier, monospace;
   /* hand-drawn looking corners for buttons */
   --sketch: 255px 15px 225px 15px / 15px 225px 15px 255px;
 }
@@ -69,9 +69,8 @@ img { max-width: 100%; }
   align-items: center;
   justify-content: space-between;
   gap: 8px 20px;
-  font-size: 14px;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  font-size: 16px;
+  letter-spacing: 0.02em;
   color: var(--muted);
 }
 .top a { color: var(--muted); text-decoration: none; padding: 10px 0; }
@@ -144,9 +143,8 @@ img { max-width: 100%; }
   gap: 12px;
   color: var(--muted);
   text-decoration: none;
-  font-size: 12px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: 16px;
+  letter-spacing: 0.02em;
   transition: opacity 0.25s ease;
 }
 .tile img { display: block; }
@@ -172,15 +170,15 @@ img { max-width: 100%; }
 
 /* Little pieces of ground scattered around. Decoration only. */
 .bit { position: absolute; pointer-events: none; user-select: none; }
-.bit-leaf-a { left: 49%; top: 44px; width: 38px; transform: rotate(-20deg); }
-.bit-leaf-b { left: 57%; top: 236px; width: 34px; transform: rotate(35deg); }
-.bit-leaf-c { left: 12%; top: 150px; width: 30px; }
-.bit-leaf-d { right: 23%; top: 762px; width: 28px; transform: rotate(100deg); }
-.bit-grass { left: 5%; top: 350px; width: 74px; }
-.bit-rock { right: 17%; top: 520px; width: 84px; }
-.bit-pebbles { right: 31%; top: 650px; width: 50px; }
-.bit-wood { left: 25%; top: 716px; width: 116px; }
-.bit-blanket { right: 5%; top: 636px; width: 190px; }
+.bit-leaf-a { left: 49%; top: 44px; width: 48px; transform: rotate(-20deg); }
+.bit-leaf-b { left: 57%; top: 236px; width: 40px; transform: rotate(35deg); }
+.bit-leaf-c { left: 12%; top: 150px; width: 36px; }
+.bit-leaf-d { right: 23%; top: 762px; width: 40px; transform: rotate(100deg); }
+.bit-grass { left: 5%; top: 330px; width: 100px; }
+.bit-rock { right: 15%; top: 478px; width: 140px; transform: rotate(-4deg); }
+.bit-pebbles { right: 31%; top: 650px; width: 64px; }
+.bit-wood { left: 22%; top: 722px; width: 140px; }
+.bit-blanket { right: 4%; top: 640px; width: 230px; }
 
 /* The line in the middle. It swaps when one of the four drawings is hovered. */
 .hero {
@@ -387,8 +385,7 @@ img { max-width: 100%; }
 .result-row figcaption {
   margin-top: 12px;
   font-size: 14px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  letter-spacing: 0.02em;
   color: var(--muted);
 }
 .result-row .actions { flex: 1 1 220px; min-width: 0; }
