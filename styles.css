@@ -184,7 +184,7 @@ img { max-width: 100%; }
 /* Little pieces of ground scattered around. Decoration only. */
 .bit { position: absolute; pointer-events: none; user-select: none; }
 .bit-leaf-a { left: 49%; top: 44px; width: 48px; transform: rotate(-20deg); }
-.bit-leaf-b { left: 57%; top: 212px; width: 40px; transform: rotate(35deg); }
+.bit-leaf-b { left: 57%; top: 208px; width: 40px; transform: rotate(35deg); }
 .bit-leaf-c { left: 12%; top: 150px; width: 36px; }
 .bit-leaf-e { right: 5%; top: 560px; width: 40px; transform: rotate(-30deg); }
 .bit-leaf-d { right: 23%; top: 762px; width: 40px; transform: rotate(100deg); }
@@ -198,7 +198,7 @@ img { max-width: 100%; }
 .hero {
   position: absolute;
   left: 50%;
-  top: 292px;
+  top: 305px;
   transform: translateX(-50%);
   width: min(780px, 72%);
   min-height: 96px;
