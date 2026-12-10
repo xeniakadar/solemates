@@ -196,7 +196,7 @@ img { max-width: 100%; }
 .bit-wood { left: 22%; top: 722px; width: 140px; }
 .bit-blanket { right: 4%; top: 640px; width: 230px; }
 
-/* The line in the middle. It swaps when one of the four drawings is hovered. */
+/* The line in the middle. It fades while one of the four drawings is hovered. */
 .hero {
   position: absolute;
   left: 50%;
@@ -208,21 +208,38 @@ img { max-width: 100%; }
   align-items: center;
   justify-content: center;
   text-align: center;
+  transition: opacity 0.25s ease;
 }
-.hero-text { display: none; flex-direction: column; align-items: center; gap: 8px; }
-.hero-text h1, .hero-text h2 { font-size: clamp(28px, 3.5vw, 46px); white-space: nowrap; }
-.hero-text p { font-size: 14px; line-height: 1.5; color: var(--muted); }
-.hero-text .arrow { font-size: 17px; color: var(--green); }
-.hero-default { display: flex; }
+.hero h1 { font-size: clamp(28px, 3.5vw, 46px); white-space: nowrap; }
 
-@media (hover: hover) {
+/* The words that appear beside a drawing while it is hovered. They sit inside
+   the link, so moving the mouse onto them keeps them open. */
+.pop { display: none; }
+
+@media (hover: hover) and (min-width: 861px) {
   .scatter:has(.tile:hover) .tile:not(:hover) { opacity: 0.12; }
-  .scatter:has(.tile:hover) .bit { opacity: 0.25; }
-  .scatter:has(.t-about:hover, .t-dataset:hover, .t-wall:hover, .t-try:hover) .hero-default { display: none; }
-  .scatter:has(.t-about:hover) .hero-about,
-  .scatter:has(.t-dataset:hover) .hero-dataset,
-  .scatter:has(.t-wall:hover) .hero-wall,
-  .scatter:has(.t-try:hover) .hero-try { display: flex; }
+  .scatter:has(.tile:hover) .bit { opacity: 0.2; }
+  .scatter:has(.tile:hover) .hero { opacity: 0.12; }
+  .tile:hover { z-index: 3; }
+  .tile:hover .pop, .tile:focus-visible .pop {
+    position: absolute;
+    top: 50%;
+    left: 100%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    padding: 20px 0 20px 22px;
+    white-space: nowrap;
+    text-align: left;
+  }
+  .pop strong { font: 400 40px/1.05 var(--serif); color: var(--text); }
+  .pop em { font-style: normal; font-weight: 400; font-size: 17px; color: var(--green); }
+  /* the camera's words open above it, so they never cover the shoes drawing */
+  .t-about:hover .pop, .t-about:focus-visible .pop { top: auto; bottom: 100%; left: 0; transform: none; padding: 0 0 14px 6px; }
+  /* the door is at the right edge, so its words open to the left */
+  .t-wall:hover .pop, .t-wall:focus-visible .pop { left: auto; right: 100%; padding: 20px 22px 20px 0; align-items: flex-end; text-align: right; }
 }
 .bit { transition: opacity 0.25s ease; }
 
@@ -491,7 +508,7 @@ img { max-width: 100%; }
   }
   .scatter .tile, .scatter .hero { position: static; transform: none; width: auto; }
   .scatter .hero { grid-column: 1 / -1; order: -3; min-height: 0; margin-top: 6px; }
-  .hero-text h1, .hero-text h2 { white-space: normal; font-size: clamp(30px, 8.6vw, 44px); line-height: 1.05; }
+  .hero h1 { white-space: normal; font-size: clamp(30px, 8.6vw, 44px); line-height: 1.05; }
 
   .scatter .t-try { grid-column: 1 / -1; order: -2; gap: 18px; margin-bottom: 18px; }
   .t-try img { width: min(62vw, 280px); }
@@ -559,6 +576,132 @@ img { max-width: 100%; }
 
 @media (prefers-reduced-motion: reduce) {
   .wob, .dots i { animation: none; }
+}
+
+/* ── Small pieces that only appear on the explore canvas ── */
+.explore-only, .pan-hint { display: none; }
+
+/* ── Dot cursor (extras.js adds the dot and the has-dot class) ──
+   To go back to the normal cursor, set DOT_CURSOR to false in extras.js. */
+.has-dot, .has-dot * { cursor: none !important; }
+.dot-cursor {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 1000;
+  width: 12px;
+  height: 12px;
+  margin: -6px 0 0 -6px;
+  border-radius: 50%;
+  background: var(--text);
+  pointer-events: none;
+  opacity: 0;
+  transition: background 0.18s ease, opacity 0.2s ease;
+}
+.dot-cursor.is-in { opacity: 1; }
+.dot-cursor.is-on { background: var(--green); }
+
+/* ── Explore canvas: a home screen bigger than the window ──
+   Switched on by EXPLORE_HOME in extras.js (or by adding ?explore to the
+   address). The drawings sit on a 2000 x 1250 sheet that you drag or scroll
+   around. Phones keep the stacked layout. */
+@media (min-width: 861px) {
+  .home.explore:not([hidden]) {
+    display: block;
+    position: relative;
+    max-width: none;
+    height: 100vh;
+    height: 100dvh;
+    padding: 0;
+    overflow: hidden;
+  }
+  .home.explore .top {
+    position: absolute;
+    z-index: 5;
+    left: 0;
+    right: 0;
+    top: 0;
+    padding: 28px var(--pad) 0;
+    pointer-events: none;
+  }
+  .home.explore .top span { background: var(--bg); padding: 4px 10px; margin: -4px -10px; border-radius: 6px; }
+  .home.explore .pan {
+    position: absolute;
+    inset: 0;
+    overflow: auto;
+    scrollbar-width: none;
+    overscroll-behavior: contain;
+    cursor: grab;
+  }
+  .home.explore .pan::-webkit-scrollbar { display: none; }
+  .home.explore .pan.is-dragging { cursor: grabbing; }
+  .home.explore .pan.is-dragging a { pointer-events: none; }
+  .home.explore .scatter { width: 2000px; height: 1250px; max-width: none; margin: 0; }
+  .home.explore .scatter img { -webkit-user-drag: none; user-select: none; }
+  .home.explore .explore-only { display: block; }
+
+  /* The four clickable drawings and the pieces around them keep the same
+     arrangement as the fixed layout, placed in the middle of the sheet so they
+     are all in view when the page opens. */
+  .home.explore .hero { top: 640px; width: 900px; }
+  .home.explore .hero h1 { font-size: 46px; }
+
+  .home.explore .t-dataset { left: 635px; top: 355px; }
+  .home.explore .t-wall { left: 1237px; right: auto; top: 335px; }
+  .home.explore .t-about { left: 501px; top: 835px; }
+  .home.explore .t-try { left: 840px; top: 775px; }
+
+  .home.explore .bit-hydrant { left: 428px; top: 353px; }
+  .home.explore .bit-leaf-a { left: 988px; top: 379px; }
+  .home.explore .bit-leaf-b { left: 1085px; top: 543px; }
+  .home.explore .bit-leaf-c { left: 538px; top: 485px; }
+  .home.explore .bit-leaf-e { left: 1507px; right: auto; top: 895px; }
+  .home.explore .bit-leaf-d { left: 1288px; right: auto; top: 1097px; }
+  .home.explore .bit-grass { left: 453px; top: 665px; }
+  .home.explore .bit-grass-b { left: 1500px; right: auto; top: 739px; }
+  .home.explore .bit-rock { left: 1286px; right: auto; top: 813px; }
+  .home.explore .bit-pebbles { left: 1204px; right: auto; top: 995px; }
+  .home.explore .bit-wood { display: block; left: 660px; top: 1057px; }
+  .home.explore .bit-blanket { left: 1329px; right: auto; top: 975px; }
+
+  /* Extra pieces around the outside, found by moving the sheet */
+  .home.explore .bit-x1 { left: 150px; top: 110px; width: 38px; transform: rotate(50deg); }
+  .home.explore .bit-x2 { left: 700px; top: 90px; width: 48px; transform: rotate(40deg); }
+  .home.explore .bit-x3 { left: 1260px; top: 70px; width: 46px; transform: rotate(160deg); }
+  .home.explore .bit-x4 { left: 1690px; top: 140px; width: 150px; transform: rotate(6deg); }
+  .home.explore .bit-x5 { left: 960px; top: 190px; width: 88px; transform: none; }
+  .home.explore .bit-x6 { left: 430px; top: 225px; width: 34px; transform: rotate(-30deg); }
+  .home.explore .bit-x7 { left: 1160px; top: 215px; width: 120px; transform: rotate(-14deg); }
+  .home.explore .bit-x8 { left: 1890px; top: 80px; width: 40px; transform: rotate(70deg); }
+  .home.explore .bit-x9 { left: 90px; top: 720px; width: 44px; transform: rotate(-110deg); }
+  .home.explore .bit-x10 { left: 60px; top: 1050px; width: 130px; transform: rotate(8deg); }
+  .home.explore .bit-x11 { left: 190px; top: 470px; width: 100px; transform: scaleX(-1); }
+  .home.explore .bit-x12 { left: 250px; top: 910px; width: 56px; transform: rotate(-20deg); }
+  .home.explore .bit-x13 { left: 310px; top: 640px; width: 36px; transform: rotate(15deg); }
+  .home.explore .bit-x14 { left: 1900px; top: 330px; width: 34px; transform: rotate(-70deg); }
+  .home.explore .bit-x15 { left: 1870px; top: 1080px; width: 84px; transform: scaleX(-1); }
+  .home.explore .bit-x16 { left: 1720px; top: 560px; width: 38px; transform: rotate(100deg); }
+  .home.explore .bit-x17 { left: 1790px; top: 790px; width: 52px; transform: rotate(60deg); }
+  .home.explore .bit-x18 { left: 1690px; top: 1010px; width: 150px; transform: rotate(10deg); }
+  .home.explore .bit-x19 { left: 300px; top: 1150px; width: 42px; transform: rotate(30deg); }
+  .home.explore .bit-x20 { left: 1000px; top: 1190px; width: 36px; transform: rotate(-40deg); }
+
+  .home.explore .pan-hint {
+    display: block;
+    position: absolute;
+    z-index: 5;
+    left: 50%;
+    bottom: 22px;
+    transform: translateX(-50%);
+    padding: 8px 18px;
+    border: 1.5px solid var(--text);
+    border-radius: var(--sketch);
+    background: var(--bg);
+    font-size: 15px;
+    pointer-events: none;
+    transition: opacity 0.5s ease;
+  }
+  .home.explore .pan-hint.is-gone { opacity: 0; }
 }
 
 /* ── TEMPORARY: straight pictures while generating ──────

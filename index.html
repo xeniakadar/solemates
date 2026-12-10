@@ -23,28 +23,11 @@
       <span>Handmade Datasets · Fall 2026</span>
     </header>
 
+    <div class="pan" id="homePan">
     <div class="scatter">
-      <!-- The text in the middle. Hovering one of the four big drawings swaps it (see styles.css). -->
+      <!-- The line in the middle. It fades while one of the four drawings is hovered. -->
       <div class="hero">
-        <div class="hero-text hero-default">
-          <h1>An exploration of the ground I stand on.</h1>
-        </div>
-        <div class="hero-text hero-about" aria-hidden="true">
-          <h2>You can't layer shoes</h2>
-          <span class="arrow">About the project</span>
-        </div>
-        <div class="hero-text hero-dataset" aria-hidden="true">
-          <h2>Every pair, every floor</h2>
-          <span class="arrow">See the dataset</span>
-        </div>
-        <div class="hero-text hero-try" aria-hidden="true">
-          <h2>Show it some ground</h2>
-          <span class="arrow">Take a photo and get a shoe</span>
-        </div>
-        <div class="hero-text hero-wall" aria-hidden="true">
-          <h2>Left at the door</h2>
-          <span class="arrow">See the gallery</span>
-        </div>
+        <h1>An exploration of the ground I stand on.</h1>
       </div>
 
       <!-- Little pieces of ground. Decoration only: not links, no hover. -->
@@ -61,23 +44,50 @@
       <img class="bit bit-wood" src="assets/drawings/wood-color.png" alt="" aria-hidden="true">
       <img class="bit bit-blanket" src="assets/drawings/carpet-color.png" alt="" aria-hidden="true">
 
+      <img class="bit explore-only bit-x1" src="assets/drawings/leaf-orange-color.png" alt="" aria-hidden="true">
+      <img class="bit explore-only bit-x2" src="assets/drawings/pebbles-color.png" alt="" aria-hidden="true">
+      <img class="bit explore-only bit-x3" src="assets/drawings/leaf-green-color.png" alt="" aria-hidden="true">
+      <img class="bit explore-only bit-x4" src="assets/drawings/cobblestone.svg" alt="" aria-hidden="true">
+      <img class="bit explore-only bit-x5" src="assets/drawings/grass-color.png" alt="" aria-hidden="true">
+      <img class="bit explore-only bit-x6" src="assets/drawings/leaf-orange-color.png" alt="" aria-hidden="true">
+      <img class="bit explore-only bit-x7" src="assets/drawings/wood-color.png" alt="" aria-hidden="true">
+      <img class="bit explore-only bit-x8" src="assets/drawings/leaf-green-color.png" alt="" aria-hidden="true">
+      <img class="bit explore-only bit-x9" src="assets/drawings/leaf-green-color.png" alt="" aria-hidden="true">
+      <img class="bit explore-only bit-x10" src="assets/drawings/cobblestone.svg" alt="" aria-hidden="true">
+      <img class="bit explore-only bit-x11" src="assets/drawings/grass-color.png" alt="" aria-hidden="true">
+      <img class="bit explore-only bit-x12" src="assets/drawings/pebbles-color.png" alt="" aria-hidden="true">
+      <img class="bit explore-only bit-x13" src="assets/drawings/leaf-orange-color.png" alt="" aria-hidden="true">
+      <img class="bit explore-only bit-x14" src="assets/drawings/leaf-orange-color.png" alt="" aria-hidden="true">
+      <img class="bit explore-only bit-x15" src="assets/drawings/grass-color.png" alt="" aria-hidden="true">
+      <img class="bit explore-only bit-x16" src="assets/drawings/leaf-orange-color.png" alt="" aria-hidden="true">
+      <img class="bit explore-only bit-x17" src="assets/drawings/pebbles-color.png" alt="" aria-hidden="true">
+      <img class="bit explore-only bit-x18" src="assets/drawings/wood-color.png" alt="" aria-hidden="true">
+      <img class="bit explore-only bit-x19" src="assets/drawings/leaf-green-color.png" alt="" aria-hidden="true">
+      <img class="bit explore-only bit-x20" src="assets/drawings/leaf-orange-color.png" alt="" aria-hidden="true">
+
       <a class="tile t-dataset" href="#dataset">
         <img src="assets/drawings/pile.svg" alt="Drawing of a pile of shoes">
         <span>Dataset</span>
+        <span class="pop" aria-hidden="true"><strong>Every pair, every floor</strong><em>See the dataset</em></span>
       </a>
       <a class="tile t-wall" href="#wall">
         <img src="assets/drawings/doormat.svg" alt="Drawing of shoes left on a doormat by a front door">
         <span>Visitors</span>
+        <span class="pop" aria-hidden="true"><strong>Left at the door</strong><em>See the gallery</em></span>
       </a>
       <a class="tile t-about" href="about.html">
         <img src="assets/drawings/camera.svg" alt="Drawing of a camera">
         <span>About</span>
+        <span class="pop" aria-hidden="true"><strong>You can't layer shoes</strong><em>About the project</em></span>
       </a>
       <a class="tile t-try" href="#instructions">
         <img src="assets/drawings/viewfinder.svg" alt="Drawing of a pair of heels on a wooden floor, framed by viewfinder corner marks">
         <span class="try-btn">Try it yourself</span>
+        <span class="pop" aria-hidden="true"><strong>Show it some ground</strong><em>Take a photo and get a shoe</em></span>
       </a>
     </div>
+    </div>
+    <p class="pan-hint" id="panHint" aria-hidden="true">Drag to look around</p>
   </section>
 
   <!-- 2 INSTRUCTIONS ─────────────────────────────────────── -->
@@ -284,6 +294,7 @@
   <p class="toast" id="toast" role="status" aria-live="polite" hidden></p>
 
   <script src="./main.js"></script>
+  <script src="./extras.js"></script>
 </body>
 
 </html>
