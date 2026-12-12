@@ -213,7 +213,7 @@ img { max-width: 100%; }
   color: var(--muted);
   transition: opacity 0.25s ease;
 }
-.qr img { display: block; width: 100%; }
+.qr img { display: block; width: 116px; height: 116px; }
 
 /* The line in the middle. It fades while one of the four drawings is hovered. */
 .hero {
