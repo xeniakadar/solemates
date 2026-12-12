@@ -191,10 +191,29 @@ img { max-width: 100%; }
 .bit-hydrant { left: 3%; top: 18px; width: 78px; transform: rotate(-3deg); }
 .bit-grass-b { right: 2%; top: 404px; width: 84px; transform: scaleX(-1) rotate(-4deg); }
 .bit-grass { left: 5%; top: 330px; width: 100px; }
-.bit-rock { right: 15%; top: 478px; width: 140px; transform: rotate(-4deg); }
+.bit-rock { right: 11%; top: 478px; width: 140px; transform: rotate(-4deg); }
 .bit-pebbles { right: 28%; top: 660px; width: 64px; }
 .bit-wood { left: 22%; top: 722px; width: 140px; }
 .bit-blanket { right: 4%; top: 640px; width: 230px; }
+
+/* QR code beside the shoes drawing, for opening the project on a phone */
+.qr {
+  position: absolute;
+  left: calc(50% + 166px);
+  top: 468px;
+  width: 116px;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  text-align: center;
+  font-size: 14px;
+  line-height: 1.3;
+  color: var(--muted);
+  transition: opacity 0.25s ease;
+}
+.qr img { display: block; width: 100%; }
 
 /* The line in the middle. It fades while one of the four drawings is hovered. */
 .hero {
@@ -219,6 +238,7 @@ img { max-width: 100%; }
 @media (hover: hover) and (min-width: 861px) {
   .scatter:has(.tile:hover) .tile:not(:hover) { opacity: 0.12; }
   .scatter:has(.tile:hover) .bit { opacity: 0.2; }
+  .scatter:has(.tile:hover) .qr { opacity: 0.2; }
   .scatter:has(.tile:hover) .hero { opacity: 0.12; }
   .tile:hover { z-index: 3; }
   .tile:hover .pop, .tile:focus-visible .pop {
@@ -518,6 +538,8 @@ img { max-width: 100%; }
   .t-dataset img, .t-wall img, .t-about img { width: min(100%, 120px); }
   .t-dataset > span, .t-wall > span, .t-about > span { transform: none; }
 
+  .qr { display: none; }
+
   /* A few small pieces stay, tucked beside the shoes drawing */
   .bit { display: none; }
   .bit-leaf-a, .bit-leaf-c, .bit-grass, .bit-pebbles, .bit-leaf-d { display: block; }
@@ -659,7 +681,8 @@ img { max-width: 100%; }
   .home.explore .bit-leaf-d { left: 1288px; right: auto; top: 1097px; }
   .home.explore .bit-grass { left: 453px; top: 665px; }
   .home.explore .bit-grass-b { left: 1500px; right: auto; top: 739px; }
-  .home.explore .bit-rock { left: 1286px; right: auto; top: 813px; }
+  .home.explore .bit-rock { left: 1322px; right: auto; top: 813px; }
+  .home.explore .qr { left: 1164px; top: 803px; }
   .home.explore .bit-pebbles { left: 1204px; right: auto; top: 995px; }
   .home.explore .bit-wood { display: block; left: 660px; top: 1057px; }
   .home.explore .bit-blanket { left: 1329px; right: auto; top: 975px; }
