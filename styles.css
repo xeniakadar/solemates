@@ -198,22 +198,16 @@ img { max-width: 100%; }
 .bit-wood { left: 22%; top: 722px; width: 140px; }
 .bit-blanket { right: 4%; top: 640px; width: 230px; }
 
-/* QR code beside the shoes drawing, for opening the project on a phone */
+/* QR code on the instructions page, at the end of the button row, for opening it on a phone */
 .qr {
-  position: absolute;
-  left: calc(50% + 166px);
-  top: 468px;
-  width: 116px;
-  margin: 0;
+  margin: 0 0 0 auto;
   display: flex;
-  flex-direction: column;
   align-items: center;
-  gap: 6px;
-  text-align: center;
-  font-size: 14px;
-  line-height: 1.3;
+  gap: 14px;
+  text-align: left;
+  font-size: 16px;
+  line-height: 1.35;
   color: var(--muted);
-  transition: opacity 0.25s ease;
 }
 .qr img { display: block; width: 116px; height: 116px; }
 
@@ -240,7 +234,6 @@ img { max-width: 100%; }
 @media (hover: hover) and (min-width: 861px) {
   .scatter:has(.tile:hover) .tile:not(:hover) { opacity: 0.12; }
   .scatter:has(.tile:hover) .bit { opacity: 0.2; }
-  .scatter:has(.tile:hover) .qr { opacity: 0.2; }
   .scatter:has(.tile:hover) .hero { opacity: 0.12; }
   .tile:hover { z-index: 3; }
   .tile:hover .pop, .tile:focus-visible .pop {
@@ -709,7 +702,6 @@ img { max-width: 100%; }
   .home.explore .t-about { left: calc(var(--cx) - 499px); top: calc(var(--mid) + 140px); }
   .home.explore .t-try { left: calc(var(--cx) - 160px); top: calc(var(--mid) + 104px); }
   .home.explore .t-try img { width: 240px; }
-  .home.explore .qr { left: calc(var(--cx) + 162px); top: calc(var(--mid) + 140px); }
   .home.explore .bit-rock { left: calc(var(--cx) + 300px); right: auto; top: calc(var(--mid) + 150px); width: 140px; }
   .home.explore .bit-blanket { left: calc(var(--cx) + 210px); right: auto; top: calc(var(--mid) + 338px); width: 230px; }
   .home.explore .bit-pebbles { left: calc(var(--cx) + 115px); right: auto; top: calc(var(--mid) + 405px); }
