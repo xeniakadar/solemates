@@ -42,21 +42,74 @@ const EXPLORE_HOME = true;  // home screen is a big sheet you drag around (not o
   const hint = document.getElementById("panHint");
   const isBig = () => window.matchMedia("(min-width: 861px)").matches;
 
-  // Open on the middle of the sheet, where the four clickable drawings are.
+  // Open on the middle of the sheet, with the empty band behind the headline.
+  // A barely-there drift as the sheet moves. Every drawing gets its own tiny
+  // amount and its own direction, picked once from a fixed list of random
+  // numbers, so no two neighbours move alike and it looks the same on every
+  // visit. The headline does not take part.
+  // DRIFT sets the strength: 1 is subtle, 2 doubles it, 0 switches it off.
+  const DRIFT = 1;
+  const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let seed = 20261221;
+  const rand = () => {            // small repeatable random-number maker
+    seed = (seed * 1664525 + 1013904223) >>> 0;
+    return seed / 4294967296;
+  };
+  const movers = [];
+  function collect() {
+    movers.length = 0;
+    seed = 20261221;
+    const pick = () => {
+      const amount = 0.01 + rand() * 0.022;   // 1 to 3 pixels per 100 moved
+      const angle = rand() * Math.PI * 2;     // any direction
+      return [Math.cos(angle) * amount, Math.sin(angle) * amount];
+    };
+    home.querySelectorAll(".scatter .bit").forEach((el) => movers.push([el, pick()]));
+    let tryVector = null;
+    home.querySelectorAll(".scatter .tile").forEach((el) => {
+      const v = pick();
+      if (el.classList.contains("t-try")) tryVector = v;
+      movers.push([el, v]);
+    });
+    // the QR code travels with the shoes drawing beside it
+    home.querySelectorAll(".scatter .qr").forEach((el) => movers.push([el, tryVector || pick()]));
+  }
+  let origin = { left: 0, top: 0 };
+  let queued = false;
+  function drift() {
+    queued = false;
+    const on = DRIFT && !calm && isBig();
+    const dx = on ? (origin.left - pan.scrollLeft) * DRIFT : 0;
+    const dy = on ? (origin.top - pan.scrollTop) * DRIFT : 0;
+    for (const [el, [cx, cy]] of movers) {
+      // turn the sheet's movement by this drawing's own angle
+      el.style.translate = on ? `${(dx * cx - dy * cy).toFixed(2)}px ${(dx * cy + dy * cx).toFixed(2)}px` : "";
+    }
+  }
+
   function centre() {
     if (!isBig() || home.hidden) return;
     pan.scrollLeft = (pan.scrollWidth - pan.clientWidth) / 2;
-    pan.scrollTop = Math.max(0, Math.min(pan.scrollHeight - pan.clientHeight, 750 - pan.clientHeight / 2));
+    pan.scrollTop = Math.min(pan.scrollHeight - pan.clientHeight, 80);   // 80 spare pixels above, 80 below
+    // on a short window, open a little lower so the button is not cut off
+    const button = home.querySelector(".try-btn");
+    if (button) {
+      const over = button.getBoundingClientRect().bottom - (window.innerHeight - 14);
+      if (over > 0) pan.scrollTop += over;
+    }
+    origin = { left: pan.scrollLeft, top: pan.scrollTop };
+    collect();
+    drift();
   }
   centre();
   window.addEventListener("load", centre);
   window.addEventListener("hashchange", () => setTimeout(centre, 0));
   window.addEventListener("resize", centre);
 
-  let moved = 0;
   pan.addEventListener("scroll", () => {
-    moved += 1;
-    if (hint && moved > 3) hint.classList.add("is-gone");
+    if (!queued) { queued = true; requestAnimationFrame(drift); }
+    const far = Math.hypot(pan.scrollLeft - origin.left, pan.scrollTop - origin.top);
+    if (hint && far > 40) hint.classList.add("is-gone");
   }, { passive: true });
 
   // Drag with the mouse. Fingers and trackpads already scroll it.

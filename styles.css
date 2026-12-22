@@ -2,11 +2,11 @@
    paper white, serif headings, typewriter text, crayon drawings. */
 
 :root {
-  --bg: #f7f5f0;
+  --bg: #fbf1df;
   --text: #2a2320;
   --muted: #6b5f52;
   --line: #6b5f52;
-  --fill: #ece8df;
+  --fill: #f0e4cd;
   --green: #4a5d23;
   --dark-fill: #3a3632;
   --pad: 32px;
@@ -183,10 +183,12 @@ img { max-width: 100%; }
 
 /* Little pieces of ground scattered around. Decoration only. */
 .bit { position: absolute; pointer-events: none; user-select: none; }
-.bit-leaf-a { left: 49%; top: 44px; width: 48px; transform: rotate(-20deg); }
-.bit-leaf-b { left: 57%; top: 208px; width: 40px; transform: rotate(35deg); }
-.bit-leaf-c { left: 12%; top: 150px; width: 36px; }
-.bit-leaf-e { right: 5%; top: 560px; width: 40px; transform: rotate(-30deg); }
+.bit-cart { left: calc(50% - 44px); top: 58px; width: 178px; }
+.bit-leaf-a { left: 41%; top: 14px; width: 48px; transform: rotate(-20deg); }
+.bit-maple-a { left: 61%; top: 246px; width: 64px; transform: rotate(-12deg); }
+.bit-leaf-b { left: 14%; top: 262px; width: 48px; transform: rotate(35deg); }
+.bit-leaf-c { left: 12%; top: 150px; width: 44px; transform: rotate(-15deg); }
+.bit-leaf-e { right: 5%; top: 560px; width: 50px; transform: rotate(-30deg); }
 .bit-leaf-d { right: 23%; top: 762px; width: 40px; transform: rotate(100deg); }
 .bit-hydrant { left: 3%; top: 18px; width: 78px; transform: rotate(-3deg); }
 .bit-grass-b { right: 2%; top: 404px; width: 84px; transform: scaleX(-1) rotate(-4deg); }
@@ -658,64 +660,90 @@ img { max-width: 100%; }
   .home.explore .pan::-webkit-scrollbar { display: none; }
   .home.explore .pan.is-dragging { cursor: grabbing; }
   .home.explore .pan.is-dragging a { pointer-events: none; }
-  .home.explore .scatter { width: 2000px; height: 1250px; max-width: none; margin: 0; }
+  /* The sheet is only slightly bigger than the window: 130px spare on the
+     left and on the right, 80px spare above and below. So the page moves a
+     little in every direction, the same on every screen, and no further.
+     --cx is the line down the middle of the sheet and --mid the line across
+     it; the drawings in the middle are placed from those two lines, and the
+     pieces at the sides are placed from the sheet's left and right edges. */
+  .home.explore .scatter {
+    --cx: calc(50vw + 130px);
+    --mid: calc(50vh + 80px);
+    width: calc(100vw + 260px);
+    height: calc(100vh + 160px);
+    max-width: none;
+    margin: 0;
+    overflow: hidden;
+  }
+  @supports (height: 1dvh) {
+    .home.explore .scatter { --mid: calc(50dvh + 80px); height: calc(100dvh + 160px); }
+  }
   .home.explore .scatter img { -webkit-user-drag: none; user-select: none; }
   .home.explore .explore-only { display: block; }
 
-  /* The four clickable drawings and the pieces around them keep the same
-     arrangement as the fixed layout, placed in the middle of the sheet so they
-     are all in view when the page opens. */
-  .home.explore .hero { top: 640px; width: 900px; }
+  /* Drawings sit in a top row and a bottom row. The band between them, 100px
+     either side of the middle line, is kept empty all the way across. The
+     headline is fixed to the window over that band, so moving sideways never
+     puts a drawing behind the words, and moving up or down barely does. */
+  .home.explore .hero {
+    position: fixed;
+    z-index: 4;
+    top: calc(50vh - 48px);
+    top: calc(50dvh - 48px);
+    width: min(900px, 80vw);
+    pointer-events: none;
+  }
   .home.explore .hero h1 { font-size: 46px; }
 
-  .home.explore .t-dataset { left: 635px; top: 355px; }
-  .home.explore .t-wall { left: 1237px; right: auto; top: 335px; }
-  .home.explore .t-about { left: 501px; top: 835px; }
-  .home.explore .t-try { left: 840px; top: 775px; }
+  /* middle of the sheet, top row */
+  .home.explore .t-dataset { left: calc(var(--cx) - 365px); top: calc(var(--mid) - 388px); }
+  .home.explore .t-dataset img { width: 240px; }
+  .home.explore .t-wall { left: calc(var(--cx) + 255px); right: auto; top: calc(var(--mid) - 396px); }
+  .home.explore .t-wall img { width: 262px; }
+  .home.explore .bit-hydrant { left: calc(var(--cx) - 565px); top: calc(var(--mid) - 318px + 10vh); width: 100px; }
+  .home.explore .bit-maple-a { left: calc(var(--cx) + 30px); top: calc(var(--mid) - 315px); width: 92px; }
+  .home.explore .bit-leaf-c { left: calc(var(--cx) - 435px); top: calc(var(--mid) - 215px); }
+  .home.explore .bit-x2 { left: calc(var(--cx) - 55px); top: calc(var(--mid) - 440px); width: 48px; transform: rotate(40deg); }
 
-  .home.explore .bit-hydrant { left: 428px; top: 353px; }
-  .home.explore .bit-leaf-a { left: 988px; top: 379px; }
-  .home.explore .bit-leaf-b { left: 1085px; top: 543px; }
-  .home.explore .bit-leaf-c { left: 538px; top: 485px; }
-  .home.explore .bit-leaf-e { left: 1507px; right: auto; top: 895px; }
-  .home.explore .bit-leaf-d { left: 1288px; right: auto; top: 1097px; }
-  .home.explore .bit-grass { left: 453px; top: 665px; }
-  .home.explore .bit-grass-b { left: 1500px; right: auto; top: 739px; }
-  .home.explore .bit-rock { left: 1322px; right: auto; top: 813px; }
-  .home.explore .qr { left: 1164px; top: 803px; }
-  .home.explore .bit-pebbles { left: 1204px; right: auto; top: 995px; }
-  .home.explore .bit-wood { display: block; left: 660px; top: 1057px; }
-  .home.explore .bit-blanket { left: 1329px; right: auto; top: 975px; }
+  /* middle of the sheet, bottom row */
+  .home.explore .t-about { left: calc(var(--cx) - 499px); top: calc(var(--mid) + 140px); }
+  .home.explore .t-try { left: calc(var(--cx) - 160px); top: calc(var(--mid) + 104px); }
+  .home.explore .t-try img { width: 240px; }
+  .home.explore .qr { left: calc(var(--cx) + 162px); top: calc(var(--mid) + 140px); }
+  .home.explore .bit-rock { left: calc(var(--cx) + 300px); right: auto; top: calc(var(--mid) + 150px); width: 140px; }
+  .home.explore .bit-blanket { left: calc(var(--cx) + 210px); right: auto; top: calc(var(--mid) + 338px); width: 230px; }
+  .home.explore .bit-pebbles { left: calc(var(--cx) + 115px); right: auto; top: calc(var(--mid) + 405px); }
+  .home.explore .bit-leaf-d { left: calc(var(--cx) - 100px); right: auto; top: calc(var(--mid) + 475px); }
+  .home.explore .bit-wood { display: block; left: calc(var(--cx) - 310px); top: calc(var(--mid) + 415px); }
+  .home.explore .bit-x19 { left: calc(var(--cx) - 540px); top: calc(var(--mid) + 440px); width: 42px; transform: rotate(30deg); }
 
-  /* Extra pieces around the outside, found by moving the sheet */
-  .home.explore .bit-x1 { left: 150px; top: 110px; width: 38px; transform: rotate(50deg); }
-  .home.explore .bit-x2 { left: 700px; top: 90px; width: 48px; transform: rotate(40deg); }
-  .home.explore .bit-x3 { left: 1260px; top: 70px; width: 46px; transform: rotate(160deg); }
-  .home.explore .bit-x4 { left: 1690px; top: 140px; width: 150px; transform: rotate(6deg); }
-  .home.explore .bit-x5 { left: 960px; top: 190px; width: 88px; transform: none; }
-  .home.explore .bit-x6 { left: 430px; top: 225px; width: 34px; transform: rotate(-30deg); }
-  .home.explore .bit-x7 { left: 1160px; top: 215px; width: 120px; transform: rotate(-14deg); }
-  .home.explore .bit-x8 { left: 1890px; top: 80px; width: 40px; transform: rotate(70deg); }
-  .home.explore .bit-x9 { left: 90px; top: 720px; width: 44px; transform: rotate(-110deg); }
-  .home.explore .bit-x10 { left: 60px; top: 1050px; width: 130px; transform: rotate(8deg); }
-  .home.explore .bit-x11 { left: 190px; top: 470px; width: 100px; transform: scaleX(-1); }
-  .home.explore .bit-x12 { left: 250px; top: 910px; width: 56px; transform: rotate(-20deg); }
-  .home.explore .bit-x13 { left: 310px; top: 640px; width: 36px; transform: rotate(15deg); }
-  .home.explore .bit-x14 { left: 1900px; top: 330px; width: 34px; transform: rotate(-70deg); }
-  .home.explore .bit-x15 { left: 1870px; top: 1080px; width: 84px; transform: scaleX(-1); }
-  .home.explore .bit-x16 { left: 1720px; top: 560px; width: 38px; transform: rotate(100deg); }
-  .home.explore .bit-x17 { left: 1790px; top: 790px; width: 52px; transform: rotate(60deg); }
-  .home.explore .bit-x18 { left: 1690px; top: 1010px; width: 150px; transform: rotate(10deg); }
-  .home.explore .bit-x19 { left: 300px; top: 1150px; width: 42px; transform: rotate(30deg); }
-  .home.explore .bit-x20 { left: 1000px; top: 1190px; width: 36px; transform: rotate(-40deg); }
+  /* Pieces at the left side, placed from the sheet's left edge. The window
+     opens 130px in from that edge, so anything that crosses 130px is cut by
+     the side of the window and the rest appears when you move left. */
+  .home.explore .bit-grass { left: 78px; top: calc(var(--mid) + 235px); }
+  .home.explore .bit-x5 { left: 66px; top: calc(var(--mid) - 440px); width: 88px; transform: none; }
+  .home.explore .bit-x10 { left: 12px; top: calc(var(--mid) - 192px); width: 128px; transform: rotate(8deg); }
+  .home.explore .bit-x12 { left: 40px; top: calc(var(--mid) + 120px); width: 56px; transform: rotate(-20deg); }
+  .home.explore .bit-x1 { left: 24px; top: calc(var(--mid) + 395px); width: 60px; transform: rotate(50deg); }
+
+  /* Pieces at the right side, placed from the sheet's right edge in the same
+     way. The coffee cart is the main one: about two-thirds of it shows. */
+  .home.explore .bit-cart { left: auto; right: 63px; top: calc(var(--mid) - 62px); width: 205px; }
+  .home.explore .bit-grass-b { left: auto; right: 96px; top: calc(var(--mid) - 225px); }
+  .home.explore .bit-x4 { left: auto; right: 14px; top: calc(var(--mid) - 400px); width: 150px; transform: rotate(6deg); }
+  .home.explore .bit-x18 { left: auto; right: 78px; top: calc(var(--mid) + 425px); width: 150px; transform: rotate(10deg); }
+  .home.explore .bit-x14 { left: auto; right: 26px; top: calc(var(--mid) - 120px); width: 44px; transform: rotate(75deg); }
+  .home.explore .bit-x11, .home.explore .bit-x15, .home.explore .bit-x24 { display: none; }
+
+  /* fewer leaves on the sheet than in the fixed layout */
+  .home.explore .bit-leaf-a, .home.explore .bit-leaf-b, .home.explore .bit-leaf-e { display: none; }
 
   .home.explore .pan-hint {
     display: block;
     position: absolute;
     z-index: 5;
-    left: 50%;
+    right: 26px;
     bottom: 22px;
-    transform: translateX(-50%);
     padding: 8px 18px;
     border: 1.5px solid var(--text);
     border-radius: var(--sketch);
